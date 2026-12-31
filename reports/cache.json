@@ -1,0 +1,23 @@
+{
+  "signature": {
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "table": "474e99b788aca791a8c89e6604b04cfd81039ed8854cf04cd9d5dbedde721358",
+    "system": "Is the HSE band gap >= 3 eV? Answer Yes or No.",
+    "tail": 3,
+    "width": 56,
+    "ordered_prompts": "d71404427fbc9cf0fa32a1613e8e524fca836454d7616a0c9907e66bfc1e2a53"
+  },
+  "device": "mps",
+  "elapsed_s": 252.66,
+  "inputs": 20914,
+  "unique": 18888,
+  "split_max_delta": 2.09808349609375e-05,
+  "fp16_max_delta": 0.0043430328369140625,
+  "sha256": {
+    "prefix.npy": "619df08029fec2138dd9ae3e033f6b72672e2185e7208898572d015beb1a1613",
+    "probe.npy": "0a310f0dbe387db22e4cd1ff28afd96f747416ec03961c637e1d6704f9da300c",
+    "base_logits.npy": "16e7b2d2bc0959f3c68af7da268efd8871ade28daad9b8e40425896bc217d48b",
+    "ids.npy": "043d891c69993604e53422f926ee5b5330e568ad6e91cb24cb789d8f295d0106",
+    "last.npy": "a47f315c4645aa6af3168962aa36527195544afee81253e66822026f993f8832"
+  }
+}
