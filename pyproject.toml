@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gaplens"
+version = "0.1.0"
+description = "Screen inorganic compounds for a 3 eV HSE gap with a local Qwen LoRA adapter."
+requires-python = ">=3.10,<3.14"
+readme = "README.md"
+dependencies = ["numpy>=1.26,<3"]
+
+[project.optional-dependencies]
+model = ["torch>=2.6,<3", "transformers==4.57.6", "peft==0.18.1", "safetensors>=0.5.3,<1"]
+eval = ["scikit-learn>=1.5,<2", "scipy>=1.13,<2"]
+dev = ["pytest>=8", "ruff>=0.9"]
+
+[project.scripts]
+gaplens = "gaplens.cli:main"
+
+[tool.setuptools]
+packages = ["gaplens"]
+
+[tool.setuptools.package-data]
+gaplens = ["data/*.csv","data/*.json","data/*.md", "adapter/*.json","adapter/*.safetensors","adapter/*.md","adapter/LICENSE*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9","F","I","B","UP"]

@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.safetensors binary
+docs/data.js linguist-generated=true
+reports/*.csv linguist-generated=true
+gaplens/data/*.csv linguist-generated=true

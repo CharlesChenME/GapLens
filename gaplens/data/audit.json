@@ -1,0 +1,40 @@
+{
+  "source": "10.6084/m9.figshare.12839240.v7",
+  "archive_sha256": "6c630f40c6c8afcfa433e69591be04ed95dd128f22e9dfe11bbd7161bcd74c78",
+  "table_sha256": "474e99b788aca791a8c89e6604b04cfd81039ed8854cf04cd9d5dbedde721358",
+  "json_records": 10477,
+  "excluded": {
+    "missing_Band_gap_HSE": 19,
+    "negative_Band_gap_HSE": 1
+  },
+  "splits": {
+    "train": {
+      "n": 7300,
+      "systems": 4544,
+      "formulas": 6055,
+      "mixed_formulas": 102,
+      "positive": 3282
+    },
+    "val": {
+      "n": 1595,
+      "systems": 1006,
+      "formulas": 1347,
+      "mixed_formulas": 24,
+      "positive": 699
+    },
+    "test": {
+      "n": 1562,
+      "systems": 970,
+      "formulas": 1308,
+      "mixed_formulas": 22,
+      "positive": 701
+    },
+    "all": {
+      "n": 10457,
+      "systems": 6520,
+      "formulas": 8710,
+      "mixed_formulas": 148,
+      "positive": 4682
+    }
+  }
+}
