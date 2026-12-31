@@ -24,11 +24,15 @@ def fractions(rows, vocabulary):
     return values
 
 
-def logistic(x, labels, train, holdout, regularization):
+def fit_logistic(x, labels, train, regularization):
     fitted = make_pipeline(
         StandardScaler(), LogisticRegression(C=regularization, max_iter=3000, solver="lbfgs")
     )
-    fitted.fit(x[train], labels[train])
+    return fitted.fit(x[train], labels[train])
+
+
+def logistic(x, labels, train, holdout, regularization):
+    fitted = fit_logistic(x, labels, train, regularization)
     return fitted.decision_function(x[holdout])
 
 
