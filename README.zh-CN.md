@@ -1,22 +1,44 @@
-# GapLens · 哪些晶体值得优先做 HSE 计算？
+<p><a href="https://charleschenme.github.io/GapLens/"><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/zh-night-small.webp"><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/zh-day-small.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/zh-night.webp"><img width="100%" src="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/zh-day.webp" alt="GapLens · 宽带隙材料筛选。九片金属片的高度对应九条 BiFeO₃ 记录的 HSE 带隙，其中五条达到 3 eV。打开交互演示。"></picture></a></p>
 
-在一批新材料里，怎样找出 HSE 电子带隙至少为 3 eV 的候选？GapLens 用同一个微调过的 Qwen 模型分别读入化学式、化学式加 GGA 带隙，衡量一次较低成本的计算提供了多少额外信息。
+**[打开演示](https://charleschenme.github.io/GapLens/)** · [English](README.md) · [模型说明](MODEL_CARD.md) · [逐条预测](reports/predictions.csv)
 
-**[打开在线演示 →](https://charleschenme.github.io/GapLens/)** · [English](README.md) · [评测约定](PROTOCOL.md) · [模型与复现](MODEL_CARD.md) · [数据审计](DATA.md) · [逐条预测](reports/predictions.csv)
+GapLens 用来筛选值得优先做杂化泛函计算的无机晶体。我用 LoRA 微调了 **Qwen2.5-0.5B-Instruct**，想弄清楚一个问题。已知化学式时，多做一次成本较低的 GGA 计算，能让筛选结果改善多少？
 
-[![可以切换模型、输入条件和 HSE 预算的筛选图](docs/assets/explorer.png)](https://charleschenme.github.io/GapLens/)
+已知化学式和 GGA 带隙时，若只给 **40%** 的测试样本安排 HSE 计算，模型能从 701 条 HSE 电子带隙达到 3.0 eV 的记录中找出 **608 条**。
 
-## 不装 Python 也能试
+## 一个化学式，九个带隙
 
-下载仓库，直接双击 `docs/index.html`。网页可离线使用。
+[BiFeO₃ 的九条记录](https://charleschenme.github.io/GapLens/#cases)里，HSE 带隙从 **1.56 到 3.56 eV** 不等。主图用金属片的高度表示参考带隙，蓝色的五片达到 3 eV。只输入化学式时，模型给九条记录打出了相同的分数 **0.265**。补上 GGA 带隙后，阈值两侧的样本才分开。
 
-- **换一个输入。** 试试 BiFeO₃。测试集里有九条相同化学式的记录，其中五条达到阈值，四条没有。只给化学式时，模型只能给出同一个分数。
-- **换一个预算。** 假定所有候选的 GGA 带隙均已知。HSE 名额为 40% 时，微调模型选出的 625 条里有 608 条达标。名额降到 25% 后，选出的 391 条全部达标，同时漏掉 310 条。高精确率和高召回率是两回事。
-- **换一个模型。** 网页最后可以输入自己的化学式，在浏览器里实时运行逻辑回归。网页中的 Qwen 基准结果来自已经保存的预测。新输入要使用 Qwen，可以启动下面的本机服务。
+<p><picture><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/gaps-zh-small.svg"><img width="100%" src="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/gaps-zh.svg" alt="九条 BiFeO₃ 记录的化学式得分均为 0.265。加入 GGA 后，低于 3 eV 的四条得分为 0.004 至 0.047，其余五条得分为 0.791 至 0.850。"></picture></p>
 
-## 用自己的电脑跑 Qwen
+图中每列代表一条记录。模型在 `Yes` 和 `No` 两个候选词元之间作选择，分数表示它对 `Yes` 的相对偏好。这个分数没有能量单位，也未经过概率校准。
 
-推荐 Python 3.12，在虚拟环境中进入仓库根目录。
+## HSE 计算名额有限时怎么选？
+
+在[筛选图](https://charleschenme.github.io/GapLens/)里拖动 **HSE budget** 滑块。这里假定测试集中 1,562 条记录的 GGA 带隙都已知。
+
+| HSE 预算 | 选中 | 命中 | 漏掉 |
+|:--|--:|--:|--:|
+| 25% | 391 | 391 | 310 |
+| 40% | 625 | 608 | 93 |
+
+预算为 25% 时，选出的 391 条全部达标，同时漏掉了 310 条。再增加 234 个名额，可以多找回 217 条。这是对已有数据的回测，未测量实际节省的计算时间或费用。
+
+<details>
+<summary>查看筛选图，以及 GGA 也有预算限制时的结果</summary>
+
+[![筛选图显示 HSE 预算内的候选，以及模型漏掉的达标材料。](docs/assets/explorer.png)](https://charleschenme.github.io/GapLens/)
+
+**如果只能给一半样本做 GGA 呢？** 在[探索性回放](https://charleschenme.github.io/GapLens/#policy)中，先用化学式打分，再优先给离 0.5 分界线最近的 781 条记录补上 GGA 带隙。平衡准确率为 **90.4%**，随机分配相同名额的理论期望为 **83.9%**。补充这些信息纠正了 276 个错误，也引入了 27 个新错误。[逐档结果](reports/policy.json)
+
+</details>
+
+下载仓库后，双击 [docs/index.html](docs/index.html) 即可离线查看已保存的 Qwen 预测。网页的 [Try a formula](https://charleschenme.github.io/GapLens/#local) 在浏览器中实时运行逻辑回归。用 Qwen 预测新输入请启动下方的本机服务。
+
+## 在本机运行 Qwen
+
+建议使用 Python 3.12，在仓库根目录新建并激活虚拟环境后运行以下命令。
 
 ```bash
 python -m pip install ".[model]"
@@ -27,46 +49,84 @@ gaplens batch examples/materials.csv
 gaplens serve
 ```
 
-首次运行 `gaplens fetch` 会下载约 1 GB 的官方模型和配置并核验文件。仓库随附约 445 KB 的 LoRA 权重。启动服务后打开 [本机页面](http://127.0.0.1:8765)，在底部对比两个模型。按 Ctrl+C 退出。预测无需云端接口。
+仓库已包含[训练好的适配器](gaplens/adapter)。`gaplens fetch` 会下载约 1 GB 的[指定版本基础模型文件](gaplens/fetch.py)，并逐一核对六个文件的校验值。运行 `gaplens serve` 后打开[本机页面](http://127.0.0.1:8765)。服务只监听本机地址，下载完成后可以在 CPU 或 Apple Silicon 上离线推理。
 
-![同一输入在逻辑回归与 Qwen LoRA 上的实时对照](docs/assets/local.png)
+<details>
+<summary>核对两个 BiFeO₃ 样本的输出，查看本机页面</summary>
 
-例如 SNUMAT 的 SM-15898 记录，输入 `BiFeO3` 时，Qwen 微调版给出 0.265，加上 GGA 带隙 2.26 eV 后得到 0.793，参考 HSE 带隙为 3.333 eV。分数由 Yes 和 No 两个候选词元的相对倾向得到，不能当作带隙值或经过校准的成功概率。
+运行 `gaplens batch examples/materials.csv` 时，可以用下面两条记录核对本机输出。
 
-## 模型学到了什么
+| 编号 | GGA | 分数 | HSE |
+|:--|--:|--:|--:|
+| SM-15062 | 0.66 eV | 0.004 | 1.575 eV |
+| SM-15898 | 2.26 eV | 0.793 | 3.333 eV |
 
-用了 10,457 条计算记录，按元素集合划分训练、验证和测试集。一个化学体系的所有化学计量比和结构都留在同一集合。测试集包含 970 个不同的元素集合、1,562 个结构。每列比较完全相同的候选。
+![本机页面用逻辑回归和 Qwen 加 LoRA 分别预测 GGA 带隙为 2.26 eV 的 BiFeO₃。](docs/assets/local.png)
 
-| 方法 | 只看化学式 AUC | 平衡准确率 | 加入 GGA 后 AUC | 平衡准确率 |
-|---|---:|---:|---:|---:|
-| 原始 Qwen，同一提示词 | 0.411 | 49.1% | 0.457 | 49.8% |
-| 冻结 Qwen 特征加线性分类器 | 0.813 | 71.7% | 0.976 | 92.0% |
-| **Qwen + LoRA** | **0.832** | **74.7%** | **0.985** | **93.0%** |
-| 仅 GGA | — | — | 0.968 | 90.8% |
-| 元素比例加逻辑回归 | 0.856 | 79.0% | 0.985 | 94.3% |
-| 元素比例加极端随机树 | 0.888 | 81.4% | 0.989 | 94.9% |
+</details>
 
-**对这个任务，物理输入很有价值。** 微调改善了 Qwen 在固定提示词上的表现。给定相同的化学式和 GGA，简单的树模型仍表现最好。如果只需这两个输入，优先试树模型有充分依据。
+## 微调带来了多大提升？
 
-**如果 GGA 预算也有限呢？** 另做了一项探索性回放，先用化学式打分，再优先给离 0.5 最近的候选补充 GGA。只补充 781 条时，LoRA 平衡准确率为 90.4%，随机分配相同数量的理论期望为 83.9%。这批补算信息纠正了 276 个错误，也引入了 27 个新错误。回放按条目计数，尚未测量真实计算时间或费用。
+我冻结了基础模型约 **4.94 亿个参数**，只训练最后三个注意力模块中的 **110,592 个参数**，LoRA 的秩设为 8。在一台 18 GB 内存的 M3 Pro 上，缓存前 21 层的输出约需四分钟。之后用三个随机种子分别训练，每次约八分钟。
 
-## 从一次小规模训练开始
+SNUMAT 的 10,457 条记录按元素集合划分，同一化学体系的所有结构都留在同一集合。测试集覆盖 **970 个独立留出的化学体系**。同一个适配器处理两种输入。各方法均在相同的 1,562 条记录上评测，每格依次列出 **ROC AUC / 平衡准确率**。
 
-模型固定了 Qwen 原有的约 4.94 亿个参数，只更新最后三个注意力模块中的 110,592 个 LoRA 参数。先缓存前 21 层结果，再训练后 3 层适配器，最终重新加载模型做完整推理。
+| 方法 | 仅化学式 | 化学式 + GGA |
+|:--|--:|--:|
+| 训练集正例比例 | 0.500 / 50.0% | 0.500 / 50.0% |
+| 原始 Qwen | 0.411 / 49.1% | 0.457 / 49.8% |
+| 冻结 Qwen 加线性探针 | 0.813 / 71.7% | 0.976 / 92.0% |
+| **Qwen + LoRA** | **0.832 / 74.7%** | **0.985 / 93.0%** |
+| 仅 GGA | — | 0.968 / 90.8% |
+| 元素比例加逻辑回归 | 0.856 / 79.0% | 0.985 / 94.3% |
+| 元素比例加极端随机树 | 0.888 / 81.4% | 0.989 / 94.9% |
+
+加入 GGA 后，LoRA 模型的 AUC 从 0.8316 升至 0.9852，提升约 **0.154**。两种输入条件下，极端随机树的指标都最高。如果实际筛选只用到这两类输入，我会优先尝试树模型。微调实验则量化了小型语言模型从相同信息中能学到多少。
+
+[评测方法](PROTOCOL.md) · [训练曲线和失败案例](MODEL_CARD.md) · [评测指标](reports/metrics.json) · [配对不确定性区间](reports/intervals.json) · [自动测试](https://github.com/CharlesChenME/GapLens/actions/workflows/test.yml)
+
+## 复现实验
+
+测试和重建网页只需已保存的预测结果，无需下载基础模型。请使用新建的虚拟环境。
 
 ```bash
 python -m pip install ".[model,dev,eval]"
 python -m pytest -q
+python -m tools.policy --out runs/policy.json
+python -m tools.viewer --out runs/data.js
+python -m tools.portable --out runs/linear.js
+```
+
+<details>
+<summary>先用 128 个结构跑一轮训练</summary>
+
+```bash
 gaplens fetch
 python -m tools.cache
 python -m tools.train --limit 128 --epochs 1 --out runs/smoke
 gaplens predict BiFeO3 --gga 2.26 --adapter runs/smoke/adapter
 ```
 
-小规模训练只用于走通流程。完整实验使用三个随机种子，每次训练六轮，按验证集损失选择模型。详见[完整命令](README.md#reproduce)、[逐轮损失与三次训练结果](MODEL_CARD.md)和[配对区间](reports/intervals.json)。
+这个小规模示例用于检查训练流程。复现上表结果请使用下方的完整训练命令。
 
-## 适用范围
+</details>
 
-只接受简单整数化学式，如 `BaTiO3`。当前覆盖训练集中的 73 种元素。不能用分数判断缺陷能级、非整数占位、实验光学带隙或器件性能。即便元素组合未在微调中见过，也无法排除基础模型曾从公开数据接触过相关材料。
+完整实验使用三个随机种子，每次训练六轮，按验证集损失选择模型。每次训练请指定新的输出目录。三个种子可共享约 2 GB 的特征缓存。
 
-数据改编自 [Kim 等人的 SNUMAT v7](https://doi.org/10.6084/m9.figshare.12839240.v7)，遵循 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，做了筛选、化学式约分、分组和格式转换。基础模型为 [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct)，采用 Apache 2.0 许可。
+```bash
+gaplens fetch
+python -m tools.cache
+python -m tools.train --seed 42 --out runs/seed42
+python -m tools.train --seed 17 --out runs/seed17
+python -m tools.train --seed 73 --out runs/seed73
+python -m tools.evaluate --adapter runs/seed42/adapter --repeat 17 73 --device cpu --out runs/eval
+python -m tools.policy --predictions runs/eval/predictions.csv --out runs/eval/policy.json
+```
+
+已有缓存时，执行 `python -m tools.evaluate --device cpu --out runs/recheck` 即可只评测仓库自带的适配器。详见[模型说明](MODEL_CARD.md)和[英文复现步骤](README.md#reproduce)。
+
+## 适用范围与数据来源
+
+命令行支持 `BaTiO3` 等简单整数化学式，覆盖训练集中的 73 种元素，不支持非整数占位。评测目标是计算得到的电子带隙是否达到阈值。实验光学带隙、缺陷能级和器件性能均超出适用范围。无法排除基础模型在预训练时接触过相关数据，尚未做生产或实验验证。
+
+数据和主图中的九条参考带隙改编自 [Kim 等人的 SNUMAT v7](https://doi.org/10.6084/m9.figshare.12839240.v7)，遵循 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。[数据审计](DATA.md)记录了筛选、化学式约分、数值精度和分组方式。基础模型 [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775) 使用 Apache-2.0 许可。[适配器说明](gaplens/adapter/README.md)

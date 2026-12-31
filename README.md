@@ -1,23 +1,44 @@
-# GapLens  [![Tests](https://github.com/CharlesChenME/GapLens/actions/workflows/test.yml/badge.svg)](https://github.com/CharlesChenME/GapLens/actions/workflows/test.yml)
+<p><a href="https://charleschenme.github.io/GapLens/"><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/en-night-small.webp"><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/en-day-small.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/en-night.webp"><img width="100%" src="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/en-day.webp" alt="GapLens. Which crystals merit hybrid DFT? Nine fins show the HSE gaps of nine BiFeO₃ entries. Five reach 3 eV. Open the interactive demo."></picture></a></p>
 
-**Can a small language model help decide which crystals deserve a hybrid DFT calculation?** GapLens fine-tunes Qwen2.5-0.5B-Instruct on inorganic compounds and tests how much one lower-cost GGA result changes the decision.
+**[Try the demo](https://charleschenme.github.io/GapLens/)** · [中文](README.zh-CN.md) · [Model card](MODEL_CARD.md) · [Predictions](reports/predictions.csv)
 
-**10,457 structures** · **970 held-out chemical systems** · **110,592 trainable parameters** · **Apple Silicon and CPU**
+GapLens ranks inorganic crystals for hybrid DFT calculations. I fine-tuned **Qwen2.5-0.5B-Instruct** with LoRA to test how much one lower-cost GGA calculation improves screening over the formula alone.
 
-**[Open interactive demo →](https://charleschenme.github.io/GapLens/)** · [中文说明](README.zh-CN.md) · [Evaluation protocol](PROTOCOL.md) · [Model card](MODEL_CARD.md) · [Data audit](DATA.md) · [Predictions](reports/predictions.csv)
+Using both inputs, the model shortlisted **40%** of the test set and recovered **608 of 701** entries with a hybrid (HSE) band gap of at least 3.0 eV.
 
-[![The screening map ranks 1,562 test entries and highlights candidates within a 40 percent HSE budget.](docs/assets/explorer.png)](https://charleschenme.github.io/GapLens/)
+## One formula, nine gaps
 
-### Try two decisions
+The fins above show the HSE reference gaps of [nine BiFeO₃ entries](https://charleschenme.github.io/GapLens/#cases), from **1.56 to 3.56 eV**. Five reach 3 eV, shown in blue. With the formula alone, Qwen gives all nine the same score, **0.265**. Adding GGA separates the two groups.
 
-Open [docs/index.html](docs/index.html) from a downloaded copy. All charts, switches and test cases work offline. Type a new formula in [Try a composition](https://charleschenme.github.io/GapLens/#local) to run logistic regression in your browser. The explorer uses stored Qwen predictions for the benchmark. To apply LoRA to a new formula, start the local server below.
+<p><picture><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/gaps-en-small.svg"><img width="100%" src="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/gaps-en.svg" alt="All nine BiFeO₃ entries start at 0.265. Adding GGA gives scores of 0.004 to 0.047 for the four below 3 eV and 0.791 to 0.850 for the other five."></picture></p>
 
-1. **Which structures get HSE?** Switch between formula and formula + GGA. Move the HSE budget slider and inspect a missed positive. At 40% the assisted adapter recovers 608 of 701 positives in 625 slots. At 25% all 391 selections are positives, but 310 positives are missed.
-2. **Which structures get GGA?** In the exploratory replay, start with formula scores. Reveal a GGA result only for the entries closest to the decision boundary. At half the budget the adapter achieves 90.4% balanced accuracy versus 83.9% in expectation for random allocation. This is a fixed-data simulation with no measured wall-time savings.
+Each column represents one entry. Qwen scores the tokens `Yes` and `No`. The score measures its relative preference for `Yes`. It has no energy units and has not been calibrated as a probability.
 
-### Run locally
+## How many HSE calculations can you afford?
 
-From a fresh environment in this repository, with Python 3.12 recommended, run
+Move the **HSE budget** slider in the [screening map](https://charleschenme.github.io/GapLens/). This comparison assumes GGA results are available for all 1,562 test entries.
+
+| HSE budget | Selected | Found | Missed |
+|:--|--:|--:|--:|
+| 25% | 391 | 391 | 310 |
+| 40% | 625 | 608 | 93 |
+
+At 25%, every selected entry clears 3 eV, yet 310 qualifying entries are left out. Raising the budget to 40% adds 234 slots and recovers 217 of them. These counts come from a retrospective benchmark. They do not measure DFT runtime or financial savings.
+
+<details>
+<summary>Explore the screening map and the separate GGA budget</summary>
+
+[![The screening map shows which entries fall inside the HSE budget and which qualifying entries the model missed.](docs/assets/explorer.png)](https://charleschenme.github.io/GapLens/)
+
+**What if the GGA budget is limited too?** In an [exploratory replay](https://charleschenme.github.io/GapLens/#policy), start with formula scores and give the 781 entries nearest the 0.5 cutoff a GGA result. Balanced accuracy reaches **90.4%**, versus **83.9%** expected from random allocation. This corrects 276 errors and introduces 27 new ones. [Allocation results](reports/policy.json)
+
+</details>
+
+The demo replays saved Qwen scores. [Try a formula](https://charleschenme.github.io/GapLens/#local) runs logistic regression directly in the browser. Open [docs/index.html](docs/index.html) from a downloaded copy for offline use.
+
+## Run Qwen locally
+
+Use a fresh environment at the repository root. Python 3.12 is recommended.
 
 ```bash
 python -m pip install ".[model]"
@@ -28,39 +49,45 @@ gaplens batch examples/materials.csv
 gaplens serve
 ```
 
-`fetch` downloads approximately 1 GB of [pinned Qwen files](gaplens/fetch.py) and verifies all six checksums. The [trained adapter](gaplens/adapter) is already in this repository. Open [the local app](http://127.0.0.1:8765) after starting the server. It listens only on the local computer. Inference requires no key, API or remote compute.
+The [trained adapter](gaplens/adapter) is included. `gaplens fetch` downloads about 1 GB of [pinned base model files](gaplens/fetch.py) and checks all six hashes. After `gaplens serve`, open [the local app](http://127.0.0.1:8765). The server listens only on this computer. Inference works offline on a CPU or Apple Silicon.
 
-| Test example | Input to the model | Yes score | HSE reference |
-|---|---|---:|---:|
-| All nine BiFeO₃ entries | `BiFeO3` | 0.265 | 1.56–3.56 eV |
-| SM-15062 | `BiFeO3 \| GGA 0.66 eV` | 0.004 | 1.575 eV |
-| SM-15898 | `BiFeO3 \| GGA 2.26 eV` | 0.793 | 3.333 eV |
+<details>
+<summary>Check two BiFeO₃ predictions and preview the local app</summary>
 
-The target is **HSE electronic gap ≥ 3.0 eV** in SNUMAT. The score is a relative preference between two next tokens. A score of 0.793 is neither a gap in eV nor a calibrated probability. Formula-only predictions must be identical across these structures.
+Two rows from `gaplens batch examples/materials.csv` can be checked against the HSE references below.
 
-![Local CPU comparison of logistic regression and Qwen with LoRA on the same BiFeO3 input.](docs/assets/local.png)
+| Entry | GGA | Score | HSE |
+|:--|--:|--:|--:|
+| SM-15062 | 0.66 eV | 0.004 | 1.575 eV |
+| SM-15898 | 2.26 eV | 0.793 | 3.333 eV |
 
-### What the comparison shows
+![The local app compares logistic regression and Qwen with LoRA for BiFeO₃ with a GGA gap of 2.26 eV.](docs/assets/local.png)
 
-The unit of evaluation is one structure. All compounds sharing a set of elements stay in one partition. The same 1,562 test entries are scored in both settings. The LoRA row uses one adapter trained jointly on both input formats.
+</details>
 
-| Method | Formula AUC | Balanced accuracy | With GGA AUC | Balanced accuracy |
-|---|---:|---:|---:|---:|
-| Training prevalence | 0.500 | 50.0% | 0.500 | 50.0% |
-| Original Qwen, same prompt | 0.411 | 49.1% | 0.457 | 49.8% |
-| Frozen Qwen + logistic probe | 0.813 | 71.7% | 0.976 | 92.0% |
-| **Qwen + LoRA** | **0.832** | **74.7%** | **0.985** | **93.0%** |
-| GGA alone | — | — | 0.968 | 90.8% |
-| Element fractions + logistic regression | 0.856 | 79.0% | 0.985 | 94.3% |
-| Element fractions + Extra Trees | 0.888 | 81.4% | 0.989 | 94.9% |
+## What did fine-tuning add?
 
-**The GGA result carries much of the signal.** Adding GGA raises LoRA AUC by 0.154. A simple tree ensemble is the strongest classifier in both columns. For a deployment limited to these two inputs, I would start with the trees. The adapter shows what parameter-efficient training can recover from the same limited inputs.
+I kept all **494 million base parameters** frozen and trained **110,592 parameters** with rank-8 LoRA in the last three attention blocks. Caching the first 21 blocks took about four minutes on an 18 GB M3 Pro. Each of three training runs then took about eight minutes on that machine.
 
-[Per-seed results and failure analysis](MODEL_CARD.md) · [Metrics](reports/metrics.json) · [Paired uncertainty intervals](reports/intervals.json) · [GGA allocation replay](reports/policy.json)
+I split the 10,457 retained SNUMAT entries by element set. The test set contains **970 held-out chemical systems**. The same adapter handles both input formats. Each cell reports **ROC AUC / balanced accuracy** on the same 1,562 entries.
 
-### Reproduce
+| Method | Formula | Formula + GGA |
+|:--|--:|--:|
+| Training prevalence | 0.500 / 50.0% | 0.500 / 50.0% |
+| Original Qwen | 0.411 / 49.1% | 0.457 / 49.8% |
+| Frozen Qwen + linear probe | 0.813 / 71.7% | 0.976 / 92.0% |
+| **Qwen + LoRA** | **0.832 / 74.7%** | **0.985 / 93.0%** |
+| GGA alone | — | 0.968 / 90.8% |
+| Element fractions + logistic regression | 0.856 / 79.0% | 0.985 / 94.3% |
+| Element fractions + Extra Trees | 0.888 / 81.4% | 0.989 / 94.9% |
 
-No base weights are needed for tests or to rebuild the viewer from saved scores. Use a fresh output directory for each training run.
+Adding GGA raised LoRA AUC from 0.8316 to 0.9852, a gain of **0.154** after rounding. Extra Trees scored highest in both settings. For screening with just these inputs, I would start with the trees. The comparison with frozen Qwen isolates what the adapter learned beyond a linear readout.
+
+[Evaluation protocol](PROTOCOL.md) · [Training and failures](MODEL_CARD.md) · [Metrics](reports/metrics.json) · [Paired uncertainty intervals](reports/intervals.json) · [Test runs](https://github.com/CharlesChenME/GapLens/actions/workflows/test.yml)
+
+## Reproduce
+
+Tests and the viewer rebuild use saved predictions and require no base weights. Run these commands in a fresh environment.
 
 ```bash
 python -m pip install ".[model,dev,eval]"
@@ -70,7 +97,21 @@ python -m tools.viewer --out runs/data.js
 python -m tools.portable --out runs/linear.js
 ```
 
-For the full training and test runs, fetch Qwen first. The feature cache uses about 2 GB of disk and can be shared across seeds.
+<details>
+<summary>Start with a 128-structure training run</summary>
+
+```bash
+gaplens fetch
+python -m tools.cache
+python -m tools.train --limit 128 --epochs 1 --out runs/smoke
+gaplens predict BiFeO3 --gga 2.26 --adapter runs/smoke/adapter
+```
+
+This run checks the training loop. Use the full runs below to reproduce the benchmark.
+
+</details>
+
+For the full experiment, use a new output directory for each run. The feature cache takes about 2 GB and can be shared across seeds.
 
 ```bash
 gaplens fetch
@@ -82,10 +123,10 @@ python -m tools.evaluate --adapter runs/seed42/adapter --repeat 17 73 --device c
 python -m tools.policy --predictions runs/eval/predictions.csv --out runs/eval/policy.json
 ```
 
-To evaluate just the packaged adapter after caching, run `python -m tools.evaluate --device cpu --out runs/recheck`. See the [model card](MODEL_CARD.md) for a smaller training run, exact dependencies, split rules and how to interpret the results.
+After caching, run `python -m tools.evaluate --device cpu --out runs/recheck` to evaluate just the packaged adapter. See the [model card](MODEL_CARD.md) for checkpoint selection, dependencies and the evaluation procedure.
 
-### Sources and limits
+## Scope and credit
 
-Adapted from [Kim et al., SNUMAT v7](https://doi.org/10.6084/m9.figshare.12839240.v7) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [data audit](DATA.md) describes the modifications. The [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775) base is Apache-2.0 licensed. See [adapter notes](gaplens/adapter/README.md).
+The CLI accepts simple integer formulas such as `BaTiO3` within the 73 supported elements. It cannot represent fractional occupancies. The target is a computed electronic gap threshold. Experimental optical gaps, defect levels and device performance are outside the evaluation. Base-model pretraining exposure is unknown. No production or experimental validation has been performed.
 
-The benchmark is retrospective. Pretraining exposure is unknown. An experimental optical gap, a defect level and device performance are outside the target. No production or experimental validation has been performed.
+The dataset and the nine illustrated reference gaps are adapted from [Kim et al., SNUMAT v7](https://doi.org/10.6084/m9.figshare.12839240.v7) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [data audit](DATA.md) documents filtering, formula reduction, rounding and splits. [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775) is licensed under Apache-2.0. [Adapter notes](gaplens/adapter/README.md)
