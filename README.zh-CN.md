@@ -2,9 +2,9 @@
 
 在一批新材料里，怎样找出 HSE 电子带隙至少为 3 eV 的候选？GapLens 用同一个微调过的 Qwen 模型分别读入化学式、化学式加 GGA 带隙，衡量一次较低成本的计算提供了多少额外信息。
 
-[English](README.md) · [评测约定](PROTOCOL.md) · [模型与复现](MODEL_CARD.md) · [数据审计](DATA.md) · [逐条预测](reports/predictions.csv)
+**[打开在线演示 →](https://charleschenme.github.io/GapLens/)** · [English](README.md) · [评测约定](PROTOCOL.md) · [模型与复现](MODEL_CARD.md) · [数据审计](DATA.md) · [逐条预测](reports/predictions.csv)
 
-![可以切换模型、输入条件和 HSE 预算的筛选图](docs/assets/explorer.png)
+[![可以切换模型、输入条件和 HSE 预算的筛选图](docs/assets/explorer.png)](https://charleschenme.github.io/GapLens/)
 
 ## 不装 Python 也能试
 

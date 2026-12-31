@@ -1,16 +1,16 @@
-# GapLens
+# GapLens  [![Tests](https://github.com/CharlesChenME/GapLens/actions/workflows/test.yml/badge.svg)](https://github.com/CharlesChenME/GapLens/actions/workflows/test.yml)
 
 **Can a small language model help decide which crystals deserve a hybrid DFT calculation?** GapLens fine-tunes Qwen2.5-0.5B-Instruct on inorganic compounds and tests how much one lower-cost GGA result changes the decision.
 
 **10,457 structures** · **970 held-out chemical systems** · **110,592 trainable parameters** · **Apple Silicon and CPU**
 
-[中文说明](README.zh-CN.md) · [Evaluation protocol](PROTOCOL.md) · [Model card](MODEL_CARD.md) · [Data audit](DATA.md) · [Predictions](reports/predictions.csv)
+**[Open interactive demo →](https://charleschenme.github.io/GapLens/)** · [中文说明](README.zh-CN.md) · [Evaluation protocol](PROTOCOL.md) · [Model card](MODEL_CARD.md) · [Data audit](DATA.md) · [Predictions](reports/predictions.csv)
 
-![The screening map ranks 1,562 test entries and highlights candidates within a 40 percent HSE budget.](docs/assets/explorer.png)
+[![The screening map ranks 1,562 test entries and highlights candidates within a 40 percent HSE budget.](docs/assets/explorer.png)](https://charleschenme.github.io/GapLens/)
 
 ### Try two decisions
 
-Open [docs/index.html](docs/index.html) from a downloaded copy. All charts, switches and test cases work offline. Type a new formula in **Try a composition** to run logistic regression in your browser. The explorer uses stored Qwen predictions for the benchmark. To apply LoRA to a new formula, start the local server below.
+Open [docs/index.html](docs/index.html) from a downloaded copy. All charts, switches and test cases work offline. Type a new formula in [Try a composition](https://charleschenme.github.io/GapLens/#local) to run logistic regression in your browser. The explorer uses stored Qwen predictions for the benchmark. To apply LoRA to a new formula, start the local server below.
 
 1. **Which structures get HSE?** Switch between formula and formula + GGA. Move the HSE budget slider and inspect a missed positive. At 40% the assisted adapter recovers 608 of 701 positives in 625 slots. At 25% all 391 selections are positives, but 310 positives are missed.
 2. **Which structures get GGA?** In the exploratory replay, start with formula scores. Reveal a GGA result only for the entries closest to the decision boundary. At half the budget the adapter achieves 90.4% balanced accuracy versus 83.9% in expectation for random allocation. This is a fixed-data simulation with no measured wall-time savings.

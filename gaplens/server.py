@@ -12,6 +12,7 @@ from .predict import Predictor, request
 FILES = {
     "/": "text/html",
     "/index.html": "text/html",
+    "/icon.svg": "image/svg+xml",
     "/style.css": "text/css",
     "/data.js": "text/javascript",
     "/app.js": "text/javascript",
