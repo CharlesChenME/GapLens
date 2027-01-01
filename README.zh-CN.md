@@ -1,4 +1,4 @@
-<p><a href="https://charleschenme.github.io/GapLens/"><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/zh-night-small.webp"><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/zh-day-small.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/zh-night.webp"><img width="100%" src="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/zh-day.webp" alt="GapLens · 宽带隙材料筛选。九片金属片的高度对应九条 BiFeO₃ 记录的 HSE 带隙，其中五条达到 3 eV。打开交互演示。"></picture></a></p>
+<p><a href="https://charleschenme.github.io/GapLens/"><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/zh-night-small.webp?v=a8b7d4c3a8"><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/zh-day-small.webp?v=eda555cd74"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/zh-night.webp?v=05bd11aa5d"><img width="100%" src="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/zh-day.webp?v=a8e6d50247" alt="GapLens · 宽带隙材料筛选。九对八面体的间距对应九条 BiFeO₃ 记录的 HSE 带隙，橙色的五对达到 3 eV。打开交互演示。"></picture></a></p>
 
 **[打开演示](https://charleschenme.github.io/GapLens/)** · [English](README.md) · [模型说明](MODEL_CARD.md) · [逐条预测](reports/predictions.csv)
 
@@ -8,11 +8,11 @@ GapLens 用来筛选值得优先做杂化泛函计算的无机晶体。我用 Lo
 
 ## 一个化学式，九个带隙
 
-[BiFeO₃ 的九条记录](https://charleschenme.github.io/GapLens/#cases)里，HSE 带隙从 **1.56 到 3.56 eV** 不等。主图用金属片的高度表示参考带隙，蓝色的五片达到 3 eV。只输入化学式时，模型给九条记录打出了相同的分数 **0.265**。补上 GGA 带隙后，阈值两侧的样本才分开。
+[BiFeO₃ 的九条记录](https://charleschenme.github.io/GapLens/#cases)里，HSE 带隙从 **1.56 到 3.56 eV** 不等。顶部的带隙示意图用每对八面体的竖直间距表示带隙。橙色标出带隙不低于 3 eV 的五条记录。只输入化学式时，模型给九条记录打出了相同的分数 **0.265**。补上 GGA 带隙后，阈值两侧的样本才分开。
 
-<p><picture><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/gaps-zh-small.svg"><img width="100%" src="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/gaps-zh.svg" alt="九条 BiFeO₃ 记录的化学式得分均为 0.265。加入 GGA 后，低于 3 eV 的四条得分为 0.004 至 0.047，其余五条得分为 0.791 至 0.850。"></picture></p>
+<p><picture><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/gaps-zh-small.svg?v=448b23ced0"><img width="100%" src="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/gaps-zh.svg?v=f569635244" alt="九条 BiFeO₃ 记录的化学式得分均为 0.265。加入 GGA 后，低于 3 eV 的四条得分为 0.004 至 0.047，其余五条得分为 0.791 至 0.850。"></picture></p>
 
-图中每列代表一条记录。模型在 `Yes` 和 `No` 两个候选词元之间作选择，分数表示它对 `Yes` 的相对偏好。这个分数没有能量单位，也未经过概率校准。
+图中每列代表一条记录，橙色表示带隙达到 3 eV。模型在 `Yes` 和 `No` 两个候选词元之间作选择，分数表示它对 `Yes` 的相对偏好。这个分数没有能量单位，也未经过概率校准。
 
 ## HSE 计算名额有限时怎么选？
 
