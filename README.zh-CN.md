@@ -1,14 +1,14 @@
-<p><a href="https://byhaochen.github.io/GapLens/"><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/zh-night-small.webp?v=c5e35f24a6"><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/zh-day-small.webp?v=88242ae341"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/zh-night.webp?v=234204570b"><img width="100%" src="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/zh-day.webp?v=6c7ab5b883" alt="GapLens · 宽带隙材料筛选。九对八面体的间距对应九条 BiFeO₃ 记录的 HSE 带隙，橙色的五对达到 3 eV。打开交互演示。"></picture></a></p>
+<p><a href="https://byhaochen.github.io/GapLens/?lang=zh#cases"><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/zh-night-small.webp?v=fe3b1b8abb"><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/zh-day-small.webp?v=a35c057d7b"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/zh-night.webp?v=b7df405535"><img width="100%" src="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/zh-day.webp?v=d9c7661c5f" alt="GapLens · 哪些晶体值得优先做 HSE 计算？九对八面体示意九个 BiFeO₃ 带隙，橙色的五个达到 3 eV。"></picture></a></p>
 
-**[打开演示](https://byhaochen.github.io/GapLens/)** · [English](README.md) · [模型说明](MODEL_CARD.md) · [逐条预测](reports/predictions.csv)
+**[打开筛选图](https://byhaochen.github.io/GapLens/?lang=zh#screening)** &nbsp;·&nbsp; [试一个化学式](https://byhaochen.github.io/GapLens/?lang=zh#local) &nbsp;·&nbsp; [模型说明](MODEL_CARD.md) &nbsp;·&nbsp; [逐条预测](reports/predictions.csv) &nbsp;·&nbsp; [English](README.md)
 
-GapLens 用来筛选值得优先做杂化泛函计算的无机晶体。我用 LoRA 微调了 **Qwen2.5-0.5B-Instruct**，想弄清楚一个问题。已知化学式时，多做一次成本较低的 GGA 计算，能让筛选结果改善多少？
+如果只够给一部分晶体做杂化泛函计算，先算哪些？我用 LoRA 微调了 **Qwen2.5-0.5B-Instruct**，比较两种筛选方法。一种只给模型化学式，另一种再给它一次低成本 GGA 计算得到的带隙。
 
-已知化学式和 GGA 带隙时，若只给 **40%** 的测试样本安排 HSE 计算，模型能从 701 条 HSE 电子带隙达到 3.0 eV 的记录中找出 **608 条**。
+同时给出化学式和 GGA 带隙，GapLens 从 1,562 个测试结构中选出 **40%**（625 个）。在 HSE 带隙达到 3.0 eV 的 701 个结构中，这份名单命中 **608 个**，召回率为 **86.7%**。
 
 ## 一个化学式，九个带隙
 
-[BiFeO₃ 的九条记录](https://byhaochen.github.io/GapLens/#cases)里，HSE 带隙从 **1.56 到 3.56 eV** 不等。顶部的带隙示意图用每对八面体的竖直间距表示带隙。橙色标出带隙不低于 3 eV 的五条记录。只输入化学式时，模型给九条记录打出了相同的分数 **0.265**。补上 GGA 带隙后，阈值两侧的样本才分开。
+[BiFeO₃ 的九条记录](https://byhaochen.github.io/GapLens/?lang=zh#cases)里，HSE 带隙从 **1.56 到 3.56 eV** 不等。顶部的带隙示意图用每对八面体的竖直间距表示带隙。橙色标出带隙不低于 3 eV 的五条记录。只输入化学式时，模型给九条记录打出了相同的分数 **0.265**。补上 GGA 带隙后，阈值两侧的样本才分开。
 
 <p><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/gaps-zh-night-small.svg?v=27729f4f68"><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/gaps-zh-day-small.svg?v=ee941e2e5b"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/gaps-zh-night.svg?v=d3dd798744"><img width="100%" src="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/gaps-zh-day.svg?v=7145da62c2" alt="九条 BiFeO₃ 记录的化学式得分均为 0.265。加入 GGA 后，低于 3 eV 的四条得分为 0.004 至 0.047，其余五条得分为 0.791 至 0.850。"></picture></p>
 
@@ -16,7 +16,7 @@ GapLens 用来筛选值得优先做杂化泛函计算的无机晶体。我用 Lo
 
 ## HSE 计算名额有限时怎么选？
 
-在[筛选图](https://byhaochen.github.io/GapLens/)里拖动 **HSE budget** 滑块。这里假定测试集中 1,562 条记录的 GGA 带隙都已知。
+在[筛选图](https://byhaochen.github.io/GapLens/?lang=zh#screening)里拖动 **HSE 预算**滑块。这里假定测试集中 1,562 个结构的 GGA 带隙均已知。
 
 | HSE 预算 | 选中 | 命中 | 漏掉 |
 |:--|--:|--:|--:|
@@ -25,16 +25,16 @@ GapLens 用来筛选值得优先做杂化泛函计算的无机晶体。我用 Lo
 
 预算为 25% 时，选出的 391 条全部达标，同时漏掉了 310 条。再增加 234 个名额，可以多找回 217 条。这是对已有数据的回测，未测量实际节省的计算时间或费用。
 
-[![筛选图显示 HSE 预算内的候选，以及模型漏掉的达标材料。](docs/assets/explorer.png)](https://byhaochen.github.io/GapLens/)
+<p><a href="https://byhaochen.github.io/GapLens/?lang=zh#screening"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/docs/assets/explorer-zh-dark.webp?v=91debc1a47"><img width="100%" src="https://raw.githubusercontent.com/byhaochen/GapLens/main/docs/assets/explorer-zh-light.webp?v=8f3492c06c" alt="HSE 预算为 40% 时，微调后的 Qwen 命中 608 个达标结构，漏掉 93 个。"></picture></a></p>
 
 <details>
 <summary>如果只能给一半样本做 GGA 呢？</summary>
 
-在[探索性回放](https://byhaochen.github.io/GapLens/#policy)中，先用化学式打分，再优先给离 0.5 分界线最近的 781 条记录补上 GGA 带隙。平衡准确率为 **90.4%**，随机分配相同名额的理论期望为 **83.9%**。补充这些信息纠正了 276 个错误，也引入了 27 个新错误。[逐档结果](reports/policy.json)
+在[探索性回放](https://byhaochen.github.io/GapLens/?lang=zh#policy)中，先用化学式打分，再优先给离 0.5 分界线最近的 781 条记录补上 GGA 带隙。平衡准确率为 **90.4%**，随机分配相同名额的理论期望为 **83.9%**。补充这些信息纠正了 276 个错误，也引入了 27 个新错误。[逐档结果](reports/policy.json)
 
 </details>
 
-下载仓库后，双击 [docs/index.html](docs/index.html) 即可离线查看已保存的 Qwen 预测。网页的 [Try a formula](https://byhaochen.github.io/GapLens/#local) 在浏览器中实时运行逻辑回归。用 Qwen 预测新输入请启动下方的本机服务。
+下载仓库后，双击 [docs/index.html](docs/index.html) 即可离线查看已保存的 Qwen 预测。网页的 [试一个化学式](https://byhaochen.github.io/GapLens/?lang=zh#local) 在浏览器中实时运行逻辑回归。用 Qwen 预测新输入请启动下方的本机服务。
 
 ## 在本机运行 Qwen
 

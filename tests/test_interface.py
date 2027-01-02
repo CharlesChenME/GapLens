@@ -77,3 +77,14 @@ def test_local_service():
 )
 def test_local_service_bad_inputs(data, options, status):
     assert http("POST", "/api/predict", data, **options)[0] == status
+
+
+def test_local_visual_assets():
+    assert http("GET", "/locale.js?lang=zh") == (200, (ROOT / "docs/locale.js").read_bytes())
+    for lang in ("en", "zh"):
+        for theme in ("day", "night"):
+            path = f"/assets/structure-{lang}-{theme}.webp"
+            status, data = http("GET", path)
+            assert status == 200 and data[8:12] == b"WEBP"
+            assert data == (ROOT / "docs" / path.lstrip("/")).read_bytes()
+    assert http("GET", "/assets/other.webp")[0] == 404

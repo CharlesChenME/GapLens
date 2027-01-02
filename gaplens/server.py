@@ -16,6 +16,12 @@ FILES = {
     "/style.css": "text/css",
     "/data.js": "text/javascript",
     "/app.js": "text/javascript",
+    "/locale.js": "text/javascript",
+    **{
+        f"/assets/structure-{lang}-{theme}.webp": "image/webp"
+        for lang in ("en", "zh")
+        for theme in ("day", "night")
+    },
     "/score.js": "text/javascript",
     "/linear.js": "text/javascript",
 }
@@ -41,7 +47,9 @@ def handler(root, model):
                 data if isinstance(data, bytes) else json.dumps(data, allow_nan=False).encode()
             )
             self.send_response(status)
-            self.send_header("Content-Type", mime + "; charset=utf-8")
+            self.send_header(
+                "Content-Type", mime if mime == "image/webp" else mime + "; charset=utf-8"
+            )
             self.send_header("Content-Length", str(len(payload)))
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")

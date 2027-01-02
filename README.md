@@ -1,10 +1,10 @@
-<p><a href="https://byhaochen.github.io/GapLens/"><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/en-night-small.webp?v=1a525b2594"><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/en-day-small.webp?v=bfa324f778"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/en-night.webp?v=9b6fba9863"><img width="100%" src="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/en-day.webp?v=2cef56f3b9" alt="GapLens. Which crystals merit hybrid DFT? The spacing between paired octahedra represents nine BiFeO₃ band gaps. Orange marks the five at or above 3 eV. Open the interactive demo."></picture></a></p>
+<p><a href="https://byhaochen.github.io/GapLens/#cases"><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/en-night-small.webp?v=7f278a7629"><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/en-day-small.webp?v=fdbfa96c63"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/en-night.webp?v=8b15f0265c"><img width="100%" src="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/en-day.webp?v=d8edf361ca" alt="GapLens. Which crystals merit hybrid DFT? Nine pairs of octahedra illustrate nine BiFeO₃ band gaps. Orange marks the five that reach 3 eV."></picture></a></p>
 
-**[Try the demo](https://byhaochen.github.io/GapLens/)** · [中文](README.zh-CN.md) · [Model card](MODEL_CARD.md) · [Predictions](reports/predictions.csv)
+**[Try the screening map](https://byhaochen.github.io/GapLens/#screening)** &nbsp;·&nbsp; [Test a formula](https://byhaochen.github.io/GapLens/#local) &nbsp;·&nbsp; [Model card](MODEL_CARD.md) &nbsp;·&nbsp; [Predictions](reports/predictions.csv) &nbsp;·&nbsp; [中文](README.zh-CN.md)
 
-GapLens ranks inorganic crystals for hybrid DFT calculations. I fine-tuned **Qwen2.5-0.5B-Instruct** with LoRA to test how much one lower-cost GGA calculation improves screening over the formula alone.
+If you can afford hybrid DFT for only a fraction of your crystals, which ones should you choose? I fine-tuned **Qwen2.5-0.5B-Instruct** with LoRA to rank candidates using a chemical formula, with or without a lower-cost GGA band gap.
 
-Using both inputs, the model shortlisted **40%** of the test set and recovered **608 of 701** entries with a hybrid (HSE) band gap of at least 3.0 eV.
+With both inputs and an HSE budget of **40%**, GapLens selected 625 of 1,562 test structures. This shortlist included **608 of the 701** structures with an HSE band gap of at least 3.0 eV, a recall of **86.7%**.
 
 ## One formula, nine gaps
 
@@ -16,7 +16,7 @@ Each column represents one entry. Orange marks those at or above 3 eV. Qwen scor
 
 ## How many HSE calculations can you afford?
 
-Move the **HSE budget** slider in the [screening map](https://byhaochen.github.io/GapLens/). This comparison assumes GGA results are available for all 1,562 test entries.
+Move the **HSE budget** slider in the [screening map](https://byhaochen.github.io/GapLens/#screening). This comparison assumes GGA results are available for all 1,562 test entries.
 
 | HSE budget | Selected | Found | Missed |
 |:--|--:|--:|--:|
@@ -25,7 +25,7 @@ Move the **HSE budget** slider in the [screening map](https://byhaochen.github.i
 
 At 25%, every selected entry clears 3 eV, yet 310 qualifying entries are left out. Raising the budget to 40% adds 234 slots and recovers 217 of them. These counts come from a retrospective benchmark. They do not measure DFT runtime or financial savings.
 
-[![The screening map shows which entries fall inside the HSE budget and which qualifying entries the model missed.](docs/assets/explorer.png)](https://byhaochen.github.io/GapLens/)
+<p><a href="https://byhaochen.github.io/GapLens/#screening"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/docs/assets/explorer-en-dark.webp?v=80333767e5"><img width="100%" src="https://raw.githubusercontent.com/byhaochen/GapLens/main/docs/assets/explorer.png?v=3ec41e596b" alt="At a 40% HSE budget, Qwen with LoRA finds 608 of 701 qualifying structures and misses 93."></picture></a></p>
 
 <details>
 <summary>What if the GGA budget is limited too?</summary>

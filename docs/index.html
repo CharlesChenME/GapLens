@@ -3,380 +3,666 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>GapLens · Local language models for materials screening</title>
+    <title>GapLens · Band gap screening with Qwen2.5 and LoRA</title>
     <meta
       name="description"
-      content="Replay a held-out HSE band gap screening study using a 0.5B Qwen model, a small LoRA adapter and numeric baselines."
+      content="Choose a budget for hybrid DFT and see which wide-gap materials survive. Compare Qwen2.5 with LoRA and numerical baselines on 1,562 crystals."
     />
+    <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#304ea8" />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: light)"
+      content="#ffffff"
+    />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content="#090a0d"
+    />
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
-      content="GapLens · Local language models for materials screening"
+      content="GapLens · Band gap screening with Qwen2.5 and LoRA"
     />
     <meta
       property="og:description"
-      content="Replay a held-out HSE band gap screening study using a 0.5B Qwen model, a small LoRA adapter and numeric baselines."
+      content="Choose a budget for hybrid DFT and see which wide-gap materials survive. Compare Qwen2.5 with LoRA and numerical baselines on 1,562 crystals."
     />
-    <meta
-      property="og:url"
-      content="https://byhaochen.github.io/GapLens/"
-    />
+    <meta property="og:url" content="https://byhaochen.github.io/GapLens/" />
     <meta
       property="og:image"
       content="https://byhaochen.github.io/GapLens/assets/explorer.png"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="style.css" />
+    <script src="locale.js"></script>
   </head>
   <body>
+    <a class="skip" href="#screening"
+      ><span lang="en">Skip to the interactive demo</span
+      ><span lang="zh-CN">跳到交互演示</span></a
+    >
     <header>
       <div class="page nav">
-        <a class="brand" href="./index.html" aria-label="GapLens home"
-          ><svg width="37" height="32" viewBox="0 0 42 36" aria-hidden="true">
-            <g fill="none" stroke="#304ea8" stroke-width="2.7">
-              <ellipse
-                cx="20"
-                cy="18"
-                rx="18"
-                ry="8"
-                transform="rotate(-39 20 18)"
-              />
-              <ellipse
-                cx="20"
-                cy="18"
-                rx="18"
-                ry="8"
-                transform="rotate(39 20 18)"
-              />
-            </g>
-            <circle cx="20" cy="18" r="4" fill="#304ea8" /></svg
-          >GapLens</a
+        <a class="brand" href="#top"
+          ><img
+            aria-hidden="true"
+            src="icon.svg"
+            width="30"
+            height="30"
+            alt=""
+          />GapLens</a
         >
         <nav>
-          <a href="#cases">Polymorphs</a><a href="#compare">Benchmarks</a
-          ><a href="#policy">GGA budget</a
-          ><a href="#local" class="nav-cta" id="navlocal">Try a formula ↓</a>
+          <a href="#cases"
+            ><span lang="en">Structures</span
+            ><span lang="zh-CN">多晶型</span></a
+          ><a href="#compare"
+            ><span lang="en">Benchmarks</span
+            ><span lang="zh-CN">模型对比</span></a
+          ><a href="#policy"
+            ><span lang="en">GGA budget</span
+            ><span lang="zh-CN">GGA 预算</span></a
+          ><a href="https://github.com/byhaochen/GapLens"
+            >GitHub <i class="arrow">↗</i></a
+          >
         </nav>
+        <button type="button" class="language" id="language">
+          <span lang="en">中文</span><span lang="zh-CN">English</span></button
+        ><a class="pill" id="navlocal" href="#local"
+          ><span lang="en">Try a formula</span><span lang="zh-CN">试算</span></a
+        >
       </div>
     </header>
-    <main class="page">
-      <div class="intro">
-        <div>
-          <div class="tag">
-            <span></span> SNUMAT &nbsp; / &nbsp; HELD-OUT TEST
-          </div>
-          <h1>Which crystals clear <em>3 eV?</em></h1>
+    <main id="top">
+      <section class="page mast">
+        <div class="copy">
+          <h1>GapLens</h1>
+          <h2>
+            <span lang="en">Which crystals merit hybrid DFT?</span
+            ><span lang="zh-CN">哪些晶体值得优先做 HSE 计算？</span>
+          </h2>
           <p>
-            Rank 1,562 structures for an HSE calculation. Check the shortlist
-            against known gaps.
+            <span lang="en"
+              >Give Qwen a formula and a GGA band gap. See how many wide-gap
+              crystals it finds on a limited budget.</span
+            ><span lang="zh-CN"
+              >给 Qwen
+              一个化学式和低成本的带隙估算，看看在有限的计算预算内，它能找到多少宽带隙晶体。</span
+            >
           </p>
-        </div>
-        <div class="viewbox">
-          <div class="micro">Model input</div>
-          <div class="tabs" id="views" role="group" aria-label="Model input">
-            <button value="0" aria-pressed="false">Formula</button
-            ><button value="1" aria-pressed="true">Formula + GGA</button>
+          <div class="actions">
+            <a href="#screening" class="pill"
+              ><span lang="en">Screen 1,562 crystals</span
+              ><span lang="zh-CN">筛选 1,562 个晶体</span></a
+            >
+            <a href="https://github.com/byhaochen/GapLens" class="forward"
+              ><span lang="en">View on GitHub</span
+              ><span lang="zh-CN">查看源码</span> <i class="arrow">↗</i></a
+            >
           </div>
         </div>
-      </div>
-      <section class="hero">
-        <div class="plot">
-          <div class="toprow">
+        <a class="illustration" id="art" href="#cases">
+          <picture
+            role="img"
+            aria-label="Nine pairs of octahedra depict HSE gaps in BiFeO₃. Orange marks at least 3 eV."
+            data-zh-label="九对八面体示意 BiFeO₃ 的 HSE 带隙，橙色表示至少 3 eV。"
+          >
+            <source
+              id="night"
+              media="(prefers-color-scheme: dark)"
+              srcset="assets/structure-en-night.webp" />
+            <img
+              id="day"
+              src="assets/structure-en-day.webp"
+              width="852"
+              height="492"
+              alt=""
+              fetchpriority="high"
+          /></picture>
+          <span class="caption"
+            ><span lang="en">BiFeO₃ · Nine structures, one formula</span
+            ><span lang="zh-CN">BiFeO₃ · 一个化学式，九种结构</span>
+            <i class="arrow">↘</i></span
+          ></a
+        >
+      </section>
+      <noscript
+        ><p class="page fine">
+          JavaScript is required for the interactive examples.
+          <a href="https://github.com/byhaochen/GapLens"
+            >Read the methods and results on GitHub.</a
+          >
+        </p></noscript
+      >
+
+      <section class="wash hero" id="screening">
+        <div class="page">
+          <div class="intro">
             <div>
-              <div class="plot-title" id="plot-title">Screening map</div>
-              <p id="axisnote">Each dot is one test structure.</p>
+              <p class="kicker">
+                <span lang="en">HSE band gap · 1,562 test structures</span
+                ><span lang="zh-CN">HSE 带隙 · 1,562 个测试结构</span>
+              </p>
+              <h2>
+                <span lang="en">Which crystals clear 3 eV?</span
+                ><span lang="zh-CN">哪些晶体能达到 3 eV？</span>
+              </h2>
             </div>
-            <div class="legend">
-              <span><i class="inside"></i>Shortlisted</span
-              ><span><i class="outside"></i>Other</span>
+            <div
+              class="seg"
+              id="views"
+              role="group"
+              aria-label="Model input"
+              data-zh-label="模型输入"
+            >
+              <button value="0" aria-pressed="false">
+                <span lang="en">Formula</span
+                ><span lang="zh-CN">化学式</span></button
+              ><button value="1" aria-pressed="true">
+                <span lang="en">Formula + GGA</span
+                ><span lang="zh-CN">化学式 + GGA</span>
+              </button>
             </div>
           </div>
-          <div id="frame">
-            <canvas
-              tabindex="0"
-              id="scatter"
-              aria-label="HSE reference gaps versus screening scores. Select a point to view its record. Arrow keys move between records."
-            ></canvas>
-            <div id="tip" hidden></div>
-          </div>
-          <div class="case" aria-live="polite">
-            <div id="caseid"></div>
-            <div id="caseinfo"></div>
-            <button id="nextcase">Next miss →</button>
-          </div>
-        </div>
-        <aside>
-          <div class="micro">Rank candidates with</div>
-          <label class="choice"
-            ><select aria-label="Choose model" id="method"></select
-            ><span aria-hidden="true">⌄</span></label
-          >
-          <div class="budget-label">
-            <label for="slider">HSE budget</label
-            ><output id="portion" for="slider">40%</output>
-          </div>
-          <input
-            type="range"
-            min="5"
-            max="100"
-            step="5"
-            value="40"
-            id="slider"
-          />
-          <div class="tick">
-            <span>5%</span><span id="invest"></span><span>100%</span>
-          </div>
-          <div class="scoreline">
-            <div><b id="precision"></b><span>Shortlist precision</span></div>
-            <div><b id="recall"></b><span>Recall</span></div>
-          </div>
-          <div class="capture">
-            <div class="strip"><span id="good"></span></div>
-            <p id="capture"></p>
-          </div>
-          <div class="asidefoot" id="ratio"></div>
-        </aside>
-      </section>
-      <p class="fine" id="fine">
-        Reference gaps are available for evaluation only. The vertical line
-        marks the shortlist boundary. Tied scores at the cutoff share the
-        remaining places equally in expectation. Tied ranks share a horizontal
-        position. Gaps of 6 eV or more appear at the top.
-      </p>
-      <section class="pair" id="cases">
-        <div class="sectioncopy">
-          <div class="tag">01 &nbsp; / &nbsp; SAME COMPOSITION</div>
-          <h2>One formula,<br />different answers.</h2>
-          <p>
-            Some structures with the same composition fall on opposite sides of
-            3 eV. The formula-only model receives identical text each time. The
-            GGA calculation adds information about the particular structure.
-          </p>
-          <p>
-            The scores below compare the same LoRA adapter with two inputs. Use
-            any row to inspect that structure in the screening map.
-          </p>
-          <div
-            id="switch-case"
-            class="tabs"
-            role="group"
-            aria-label="Choose example composition"
-          >
-            <button aria-pressed="true" value="BiFeO3">BiFeO₃</button
-            ><button aria-pressed="false" value="MnO2">MnO₂</button
-            ><button aria-pressed="false" value="Ge3N4">Ge₃N₄</button>
-          </div>
-        </div>
-        <div class="panel">
-          <div class="toprow">
-            <h3 id="family"></h3>
-            <span class="micro">LoRA Yes scores</span>
-          </div>
-          <div class="case-scroll">
-            <table class="cases">
-              <thead>
-                <tr>
-                  <th>Entry</th>
-                  <th>GGA <small>eV</small></th>
-                  <th>Formula</th>
-                  <th>+ GGA</th>
-                  <th>HSE <small>eV</small></th>
-                </tr>
-              </thead>
-              <tbody id="same"></tbody>
-            </table>
+          <div class="map panel">
+            <div class="plot">
+              <div class="row">
+                <div>
+                  <h3 id="plot-title">
+                    <span lang="en">Screening map</span
+                    ><span lang="zh-CN">筛选结果</span>
+                  </h3>
+                  <p id="axisnote"></p>
+                </div>
+                <div class="key">
+                  <span class="kept"
+                    ><span lang="en">Shortlisted</span
+                    ><span lang="zh-CN">入选</span></span
+                  ><span class="other"
+                    ><span lang="en">Other</span
+                    ><span lang="zh-CN">其余</span></span
+                  ><span class="tie" hidden
+                    ><span lang="en">Cutoff tie</span
+                    ><span lang="zh-CN">截点并列</span></span
+                  >
+                </div>
+              </div>
+              <div id="frame">
+                <canvas
+                  id="scatter"
+                  role="img"
+                  tabindex="0"
+                  aria-label="HSE reference gaps versus screening rank. Select a dot or use arrow keys to inspect a crystal."
+                  data-zh-label="HSE 参考带隙与模型排名。点选数据点或按方向键查看晶体。"
+                ></canvas>
+                <div id="tip" hidden></div>
+              </div>
+              <div class="case" aria-live="polite">
+                <div>
+                  <h4 id="caseid"></h4>
+                  <p id="caseinfo"></p>
+                </div>
+                <button id="nextcase"></button>
+              </div>
+            </div>
+            <div class="controls">
+              <label for="method"
+                ><span lang="en">Ranking model</span
+                ><span lang="zh-CN">排序模型</span></label
+              ><select id="method"></select>
+              <div class="row">
+                <label for="slider"
+                  ><span lang="en">HSE budget</span
+                  ><span lang="zh-CN">HSE 预算</span></label
+                ><output id="portion" for="slider">40%</output>
+              </div>
+              <input
+                type="range"
+                min="5"
+                max="100"
+                step="5"
+                value="40"
+                id="slider"
+              />
+              <div class="tick">
+                <span>5%</span><span id="invest"></span><span>100%</span>
+              </div>
+              <div class="metrics" aria-live="polite">
+                <div>
+                  <strong id="precision"></strong
+                  ><small
+                    ><span lang="en">Precision</span
+                    ><span lang="zh-CN">精确率</span></small
+                  >
+                </div>
+                <div>
+                  <strong id="recall"></strong
+                  ><small
+                    ><span lang="en">Recall</span
+                    ><span lang="zh-CN">召回率</span></small
+                  >
+                </div>
+              </div>
+              <div class="strip"><span id="good"></span></div>
+              <div id="capture"></div>
+              <p id="ratio" class="fine"></p>
+            </div>
           </div>
           <p class="fine">
-            A filled square marks a reference HSE gap of at least 3.0 eV. Scores
-            come from two candidate next tokens, Yes and No.
+            <span lang="en"
+              >Each dot is one test structure. The vertical line marks the
+              budget. Ties share a rank and split cutoff places in expectation.
+              HSE values are used only for evaluation. Values ≥ 6 eV appear at
+              the top.</span
+            ><span lang="zh-CN"
+              >每个点代表一个测试结构，竖线标出预算。并列项共享排名，截点剩余名额按期望平均分配。HSE
+              带隙只用于评测，≥ 6 eV 的点显示在顶部。</span
+            >
           </p>
         </div>
       </section>
-      <section class="pair" id="compare">
-        <div class="sectioncopy">
-          <div class="tag">02 &nbsp; / &nbsp; METHOD COMPARISON</div>
-          <h2>What did the<br />adapter learn?</h2>
-          <p>
-            All rows use the same test structures from 970 held-out chemical
-            systems. Choose the input to compare LoRA with the original Qwen,
-            its frozen features and numerical models.
-          </p>
-          <div
-            class="tabs"
-            id="views2"
-            role="group"
-            aria-label="Benchmark input"
-          >
-            <button value="0">Formula</button
-            ><button value="1">Formula + GGA</button>
-          </div>
-          <p class="fine">
-            Higher AUC and balanced accuracy are better. Lower log loss is
-            better. The 25% precision column is independent of the slider above.
-          </p>
-        </div>
-        <div class="panel">
-          <div class="case-scroll">
-            <table class="comparisons">
-              <thead>
-                <tr>
-                  <th>Model</th>
-                  <th>AUC</th>
-                  <th>Balanced<br />accuracy</th>
-                  <th>Log loss</th>
-                  <th>Precision<br />at 25%</th>
-                </tr>
-              </thead>
-              <tbody id="allmethods"></tbody>
-            </table>
-          </div>
-          <p class="fine" id="summary"></p>
-        </div>
-      </section>
-      <section class="pair" id="training">
-        <div class="sectioncopy">
-          <div class="tag">03 &nbsp; / &nbsp; FINE-TUNING</div>
-          <h2>110,592 trainable<br />parameters.</h2>
-          <p>
-            Qwen2.5-0.5B-Instruct has 494 million base parameters. The rank-8
-            adapter changes the query, value and output projections in the final
-            three attention blocks. The frozen prefix is reused across epochs.
-          </p>
-          <p>
-            The best checkpoint is chosen by validation loss over both inputs.
-            Final scores are recomputed from a clean adapter reload.
-          </p>
-        </div>
-        <div class="panel">
-          <div class="toprow">
-            <h3>Two-token log loss</h3>
-            <span class="micro">Seed 42</span>
-          </div>
-          <div id="curve"></div>
-          <p id="checkpoint" class="fine"></p>
-        </div>
-      </section>
-      <section class="pair" id="policy">
-        <div class="sectioncopy">
-          <div class="tag">04 &nbsp; / &nbsp; EXPLORATORY REPLAY</div>
-          <h2>Which gaps should<br />we calculate first?</h2>
-          <p>
-            Suppose only a fraction of the candidates can get a GGA calculation.
-            Start with formulas, then reveal GGA gaps for the scores closest to
-            the decision boundary. Reclassify just those structures.
-          </p>
-          <div
-            class="tabs"
-            id="policymethod"
-            role="group"
-            aria-label="GGA allocation model"
-          >
-            <button value="lora">Qwen + LoRA</button
-            ><button value="trees">Extra Trees</button>
-          </div>
-          <p class="fine">
-            This budget counts GGA observations. The first chart budgets HSE
-            calculations. Both use stored values with equal cost per structure.
-          </p>
-        </div>
-        <div class="panel strategy">
-          <div class="toprow">
-            <label for="quota"><b>GGA budget</b></label
-            ><output id="quota-text" for="quota"></output>
-          </div>
-          <input
-            type="range"
-            min="0"
-            max="5"
-            step="1"
-            value="3"
-            id="quota"
-            aria-label="Share of structures with a GGA value"
-          />
-          <div class="micro">Balanced accuracy on all 1,562 structures</div>
-          <div id="policy-bars" aria-live="polite"></div>
-          <p id="changes"></p>
-          <p class="fine">
-            Random allocation is the exact expectation at this budget. This
-            post-hoc comparison has no prospective cost validation.
-          </p>
-        </div>
-      </section>
-      <section class="pair" id="local">
-        <div class="sectioncopy">
-          <div class="tag">05 &nbsp; / &nbsp; LIVE PREDICTION</div>
-          <h2>Try a composition.</h2>
-          <p id="localcopy">
-            Try the fitted logistic model in this browser. Enter a flat formula
-            and optionally a GGA gap. The calculation stays on this device.
-            Start GapLens locally to compare predictions with Qwen.
-          </p>
-        </div>
-        <div class="panel dark">
-          <div class="toprow">
-            <h3 id="localtitle">Element fractions + logistic regression</h3>
-            <span id="device">In browser</span>
-          </div>
-          <form id="predict" autocomplete="off">
-            <label
-              >Formula<input
-                type="text"
-                name="formula"
-                value="BiFeO3"
-                spellcheck="false"
-                maxlength="60"
-                required
-            /></label>
-            <label
-              >GGA gap · eV, optional<input
-                type="number"
-                step="0.01"
-                min="0"
-                max="50"
-                name="gga"
-                value="2.26"
-            /></label>
-            <button type="submit">Predict →</button>
-          </form>
-          <div id="answer" aria-live="polite"></div>
-          <p id="caution" class="fine">
-            Screening scores use a 0.5 cutoff. Check the electronic gap with an
-            appropriate calculation. These estimates have no independent
-            calibration.
-          </p>
-          <details id="setup">
-            <summary>Compare with Qwen + LoRA on your computer</summary>
-            <p>
-              Clone
-              <a href="https://github.com/byhaochen/GapLens">GapLens</a>.
-              Run these commands in the repository with Python 3.12. The first
-              download needs about 1 GB.
+      <section class="page block" id="cases">
+        <div class="pair">
+          <div class="prose">
+            <p class="kicker">
+              <span lang="en">Crystal structures</span
+              ><span lang="zh-CN">同成分晶体</span>
             </p>
-            <pre><code>python -m pip install ".[model]"
+            <h2>
+              <span lang="en">One formula, different gaps.</span
+              ><span lang="zh-CN">同一个化学式，不同的带隙。</span>
+            </h2>
+            <p>
+              <span lang="en"
+                >The same formula gives the model identical input. A lower-cost
+                GGA calculation adds information about each crystal
+                structure.</span
+              ><span lang="zh-CN"
+                >只有化学式时，模型收到的输入完全相同。加入一次成本较低的 GGA
+                计算，就能提供各个晶体结构的差异信息。</span
+              >
+            </p>
+            <p>
+              <span lang="en"
+                >Compare the same LoRA adapter with and without GGA. Pick a row
+                to find the structure on the map.</span
+              ><span lang="zh-CN"
+                >对比同一个 LoRA 适配器使用和不使用 GGA
+                时的预测。点任意一行，在图中定位该结构。</span
+              >
+            </p>
+            <div
+              id="switch-case"
+              class="seg"
+              role="group"
+              aria-label="Choose a composition"
+              data-zh-label="选择化学式"
+            >
+              <button value="BiFeO3">BiFeO₃</button
+              ><button value="MnO2">MnO₂</button
+              ><button value="Ge3N4">Ge₃N₄</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="row">
+              <h3 id="family"></h3>
+              <span class="muted"
+                ><span lang="en">LoRA · Yes scores</span
+                ><span lang="zh-CN">LoRA · Yes 分数</span></span
+              >
+            </div>
+            <div class="scroll">
+              <table class="cases">
+                <thead>
+                  <tr>
+                    <th>
+                      <span lang="en">Entry</span><span lang="zh-CN">条目</span>
+                    </th>
+                    <th>GGA <small>eV</small></th>
+                    <th>
+                      <span lang="en">Formula</span
+                      ><span lang="zh-CN">化学式</span>
+                    </th>
+                    <th>+ GGA</th>
+                    <th>HSE <small>eV</small></th>
+                  </tr>
+                </thead>
+                <tbody id="same"></tbody>
+              </table>
+            </div>
+            <p class="fine">
+              <span lang="en"
+                >Orange squares mark HSE gaps ≥ 3 eV. Scores use only the
+                next-token logits for Yes and No.</span
+              ><span lang="zh-CN"
+                >橙色方块标出 HSE 带隙 ≥ 3 eV 的结构。分数仅由下一个词元 Yes 和
+                No 的 logits 计算。</span
+              >
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="wash" id="compare">
+        <div class="page pair">
+          <div class="prose">
+            <p class="kicker">
+              <span lang="en">Model comparison</span
+              ><span lang="zh-CN">模型对比</span>
+            </p>
+            <h2>
+              <span lang="en">What did LoRA learn?</span
+              ><span lang="zh-CN">LoRA 学到了什么？</span>
+            </h2>
+            <p>
+              <span lang="en"
+                >All models see the same 970 held-out chemical systems. Switch
+                inputs to compare fine-tuning with the original Qwen, frozen
+                features and numerical baselines.</span
+              ><span lang="zh-CN"
+                >所有模型均在相同的 970
+                个留出化学体系上评测。切换输入，对比微调、原始
+                Qwen、冻结特征与数值模型。</span
+              >
+            </p>
+            <div
+              class="seg"
+              id="views2"
+              role="group"
+              aria-label="Model input"
+              data-zh-label="模型输入"
+            >
+              <button value="0" aria-pressed="false">
+                <span lang="en">Formula</span
+                ><span lang="zh-CN">化学式</span></button
+              ><button value="1" aria-pressed="true">
+                <span lang="en">Formula + GGA</span
+                ><span lang="zh-CN">化学式 + GGA</span>
+              </button>
+            </div>
+            <p class="fine">
+              <span lang="en"
+                >Higher AUC and balanced accuracy are better. Lower log loss is
+                better. Precision here always uses a 25% shortlist.</span
+              ><span lang="zh-CN"
+                >AUC
+                和平衡准确率越高越好，对数损失越低越好。本表的精确率固定取前
+                25%。</span
+              >
+            </p>
+          </div>
+          <div class="panel">
+            <div class="scroll">
+              <table class="comparisons">
+                <thead>
+                  <tr>
+                    <th>
+                      <span lang="en">Model</span><span lang="zh-CN">模型</span>
+                    </th>
+                    <th>AUC</th>
+                    <th>
+                      <span lang="en">Balanced<br />accuracy</span
+                      ><span lang="zh-CN">平衡<br />准确率</span>
+                    </th>
+                    <th>
+                      <span lang="en">Log<br />loss</span
+                      ><span lang="zh-CN">对数<br />损失</span>
+                    </th>
+                    <th>
+                      <span lang="en">Precision<br />at 25%</span
+                      ><span lang="zh-CN">前 25%<br />精确率</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="allmethods"></tbody>
+              </table>
+            </div>
+            <p class="hint" id="summary"></p>
+          </div>
+        </div>
+      </section>
+      <section class="page block" id="training">
+        <div class="pair">
+          <div class="prose">
+            <p class="kicker">
+              <span lang="en">Fine-tuning</span
+              ><span lang="zh-CN">模型微调</span>
+            </p>
+            <h2>
+              <span lang="en">110,592 trainable parameters.</span
+              ><span lang="zh-CN">110,592 个可训练参数。</span>
+            </h2>
+            <p>
+              <span lang="en"
+                >The base Qwen2.5-0.5B-Instruct has 494 million parameters. A
+                rank-8 adapter updates the query, value and output projections
+                of the final three attention blocks.</span
+              ><span lang="zh-CN"
+                >Qwen2.5-0.5B-Instruct 基座有 4.94 亿个参数。秩为 8
+                的适配器只更新最后三个注意力模块的查询、值和输出投影。</span
+              >
+            </p>
+            <p>
+              <span lang="en"
+                >Training reuses frozen prefix activations. Validation loss
+                across both inputs selects the checkpoint. A fresh reload
+                produces the final scores.</span
+              ><span lang="zh-CN"
+                >训练时复用冻结前缀的激活值，按两种输入的验证损失选择检查点，重新载入后再计算最终分数。</span
+              >
+            </p>
+            <a
+              href="https://github.com/byhaochen/GapLens/blob/main/MODEL_CARD.md"
+              ><span lang="en">Read the model card</span
+              ><span lang="zh-CN">查看模型说明</span> ↗</a
+            >
+          </div>
+          <div class="panel">
+            <div class="row">
+              <h3>
+                <span lang="en">Two-token log loss</span
+                ><span lang="zh-CN">双词元对数损失</span>
+              </h3>
+              <span class="muted">Seed 42</span>
+            </div>
+            <div id="curve"></div>
+            <p id="checkpoint" class="fine"></p>
+          </div>
+        </div>
+      </section>
+      <section class="wash" id="policy">
+        <div class="page pair">
+          <div class="prose">
+            <p class="kicker">
+              <span lang="en">GGA budget</span
+              ><span lang="zh-CN">GGA 预算</span>
+            </p>
+            <h2>
+              <span lang="en">Which gap should we calculate next?</span
+              ><span lang="zh-CN">下一个带隙，算谁的？</span>
+            </h2>
+            <p>
+              <span lang="en"
+                >Start with formulas. Spend GGA calculations on scores closest
+                to the decision boundary of 0.5. Reclassify only those
+                crystals.</span
+              ><span lang="zh-CN"
+                >先用化学式评分，把 GGA 预算分给最接近 0.5
+                判别阈值的结构，再对它们重新分类。</span
+              >
+            </p>
+            <div
+              class="seg"
+              id="policymethod"
+              role="group"
+              aria-label="Model for GGA allocation"
+              data-zh-label="GGA 分配模型"
+            >
+              <button value="lora">Qwen + LoRA</button
+              ><button value="trees">Extra Trees</button>
+            </div>
+            <p class="fine">
+              <span lang="en"
+                >This replay counts GGA observations. The first map budgets HSE
+                calculations. Both assume equal cost per structure.</span
+              ><span lang="zh-CN"
+                >这里的预算是可用的 GGA 结果数，首图预算是 HSE
+                计算数。两者都假设每个结构的单次成本相等。</span
+              >
+            </p>
+          </div>
+          <div class="panel">
+            <div class="row">
+              <label for="quota"
+                ><span lang="en">GGA budget</span
+                ><span lang="zh-CN">GGA 预算</span></label
+              ><output id="quota-text" for="quota"></output>
+            </div>
+            <input type="range" min="0" max="5" step="1" value="3" id="quota" />
+            <p class="fine">
+              <span lang="en">Balanced accuracy across 1,562 structures</span
+              ><span lang="zh-CN">1,562 个结构上的平衡准确率</span>
+            </p>
+            <div id="policy-bars" aria-live="polite"></div>
+            <p id="changes" class="hint"></p>
+            <p class="fine">
+              <span lang="en"
+                >Random allocation is the exact expectation. This exploratory
+                replay has no prospective cost validation.</span
+              ><span lang="zh-CN"
+                >随机分配取精确期望值。本次探索性回放未验证未来的实际计算成本。</span
+              >
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="local" class="page block">
+        <div class="pair">
+          <div class="prose">
+            <p class="kicker">
+              <span lang="en">Live prediction</span
+              ><span lang="zh-CN">即时预测</span>
+            </p>
+            <h2>
+              <span lang="en">Try a formula.</span
+              ><span lang="zh-CN">输入一个化学式。</span>
+            </h2>
+            <p id="localcopy">
+              <span lang="en"
+                >Test the fitted logistic model right here. Add a GGA gap if you
+                have one. The calculation stays in your browser. Run GapLens
+                locally to compare with Qwen.</span
+              ><span lang="zh-CN"
+                >直接用浏览器中的逻辑回归模型试算，可以选填 GGA
+                带隙。数据留在本机。运行本地版还能与 Qwen 对比。</span
+              >
+            </p>
+          </div>
+          <div class="panel">
+            <div class="row">
+              <h3 id="localtitle">
+                <span lang="en">Logistic regression</span
+                ><span lang="zh-CN">逻辑回归</span>
+              </h3>
+              <span id="device" class="muted"
+                ><span lang="en">In browser</span
+                ><span lang="zh-CN">浏览器</span></span
+              >
+            </div>
+            <form id="predict" autocomplete="off">
+              <label
+                ><span lang="en">Formula</span><span lang="zh-CN">化学式</span
+                ><input
+                  type="text"
+                  name="formula"
+                  value="BiFeO3"
+                  spellcheck="false"
+                  maxlength="60"
+                  required
+              /></label>
+              <label
+                ><span lang="en">GGA gap · eV, optional</span
+                ><span lang="zh-CN">GGA 带隙 · eV，可选</span
+                ><input
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  max="50"
+                  name="gga"
+                  value="2.26" /></label
+              ><button class="pill" type="submit">
+                <span lang="en">Predict</span><span lang="zh-CN">预测</span> →
+              </button>
+            </form>
+            <div id="answer" aria-live="polite"></div>
+            <p id="caution" class="fine">
+              <span lang="en"
+                >The classification cutoff is 0.5. Scores have no independent
+                calibration. Always verify the gap by calculation.</span
+              ><span lang="zh-CN"
+                >分类阈值为
+                0.5，分数未经独立校准。请通过电子结构计算核实带隙。</span
+              >
+            </p>
+            <div id="setup">
+              <h4>
+                <span lang="en">Compare with Qwen + LoRA on your computer</span
+                ><span lang="zh-CN">在自己的电脑上与 Qwen + LoRA 对比</span>
+              </h4>
+              <p>
+                <span lang="en">Clone</span><span lang="zh-CN">克隆</span>
+                <a href="https://github.com/byhaochen/GapLens">GapLens</a
+                ><span lang="en">
+                  and run these commands inside the repository with Python 3.12.
+                  The first download takes about 1 GB.</span
+                ><span lang="zh-CN"
+                  >，用 Python 3.12 在仓库目录下运行以下命令。首次下载约 1
+                  GB。</span
+                >
+              </p>
+              <pre><code>python -m pip install ".[model]"
 gaplens fetch
 gaplens serve</code></pre>
-            <p>Then open <code>http://127.0.0.1:8765</code> in your browser.</p>
-          </details>
+              <p>
+                <span lang="en">Then open</span
+                ><span lang="zh-CN">然后打开</span>
+                <code>http://127.0.0.1:8765</code
+                ><span lang="en"> in your browser.</span
+                ><span lang="zh-CN">。</span>
+              </p>
+            </div>
+          </div>
         </div>
       </section>
     </main>
     <footer>
       <div class="page">
-        <div>
-          <a href="https://github.com/byhaochen/GapLens">View source ↗</a>
-          · Data adapted from
+        <div class="footnav">
+          <a href="https://github.com/byhaochen/GapLens"
+            >GapLens <i class="arrow">↗</i></a
+          ><a href="https://github.com/byhaochen/byhaochen">Hao Chen</a
+          ><a href="#top"
+            ><span lang="en">Back to top</span
+            ><span lang="zh-CN">回到顶部</span> ↑</a
+          >
+        </div>
+        <p>
+          <span lang="en">Adapted data</span
+          ><span lang="zh-CN">数据来源</span> ·
           <a href="https://doi.org/10.6084/m9.figshare.12839240.v7"
             >Kim et al. · SNUMAT v7</a
           >
-          under
-          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
-          Filtered, reduced, partitioned and scored locally.
-        </div>
-        <a href="https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct"
-          >Qwen2.5-0.5B-Instruct ↗</a
-        >
+          ·
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
+          <a href="https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct"
+            >Qwen2.5-0.5B-Instruct</a
+          >
+        </p>
+        <p>
+          <span lang="en">Entries filtered, grouped and scored locally.</span
+          ><span lang="zh-CN">数据经本地筛选、分组和评分。</span>
+        </p>
       </div>
     </footer>
     <script src="data.js"></script>
