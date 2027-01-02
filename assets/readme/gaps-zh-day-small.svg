@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="356" height="260" viewBox="0 0 356 260" role="img" aria-labelledby="title caption" lang="zh-CN">
+<title id="title">BiFeO₃ 的九次预测</title><desc id="caption">HSE → Qwen + LoRA. 1.563 eV → 0.004  ·  1.575 eV → 0.004  ·  2.040 eV → 0.005  ·  2.593 eV → 0.047  ·  3.302 eV → 0.791  ·  3.333 eV → 0.793  ·  3.440 eV → 0.791  ·  3.562 eV → 0.850  ·  3.563 eV → 0.850</desc>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,"PingFang SC","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+.fg{fill:#1f2935}.muted{fill:#586572}.ref{fill:#35629f}.dim{fill:#8292a5}.rule{stroke:#dbe2e8}.rule2{stroke:#e7ecf1}.axis{stroke:#9aa8b6}.zero{stroke:#8595a3}.stem{stroke:#9db7d7}.stemhot{stroke:#f2a68a}.mark{fill:#3f6ca8}.hot{fill:#e8501c}.hott{fill:#c2410c}.dot{fill:#fff;stroke:#718399;stroke-width:1.75}.dothot{fill:#fff;stroke:#e8501c;stroke-width:1.9}.level{stroke:#a8b7c8}.hirow{fill:#fef6f3}
+</style>
+<circle class="dot" cx="6" cy="13" r="3.8"/>
+<text class="muted" x="16" y="17.5" font-size="11.4" text-anchor="start" font-weight="520">仅化学式 · 0.265</text>
+<circle class="mark" cx="142" cy="13" r="3.8"/>
+<text class="fg" x="152" y="17.5" font-size="11.4" text-anchor="start" font-weight="560">+ GGA</text>
+<circle class="hot" cx="210" cy="13" r="3.8"/>
+<text class="hott" x="220" y="17.5" font-size="11.4" text-anchor="start" font-weight="560">≥ 3 eV</text>
+<text class="muted" x="354" y="17.5" font-size="11.4" text-anchor="end" font-weight="500">Yes 分数</text>
+<text class="muted" x="19" y="177" font-size="10.8" text-anchor="end" font-weight="450">0.0</text>
+<path class="rule" fill="none" stroke-width="1" d="M24 173 L354 173"/>
+<text class="muted" x="19" y="113.5" font-size="10.8" text-anchor="end" font-weight="450">0.5</text>
+<path class="axis" fill="none" stroke-width="1" stroke-dasharray="4 5" d="M24 109.5 L354 109.5"/>
+<text class="muted" x="19" y="50" font-size="10.8" text-anchor="end" font-weight="450">1.0</text>
+<path class="rule" fill="none" stroke-width="1" d="M24 46 L354 46"/>
+<path class="level" fill="none" stroke-width="1" d="M40 139.32 L334 139.32"/>
+<path class="rule2" fill="none" stroke-width="1" d="M24 204 L354 204"/>
+<path d="M40 139.32 L40 172.51" class="stem" stroke-width="1.8"/>
+<circle class="dot" cx="40" cy="139.32" r="3.8"/>
+<circle class="mark" cx="40" cy="172.51" r="4.3"/>
+<text class="fg" x="40" y="194" font-size="10.6" text-anchor="middle" font-weight="540">0.004</text>
+<text class="muted" x="40" y="222" font-size="10.6" text-anchor="middle" font-weight="465">1.563</text>
+<path d="M76.8 139.32 L76.8 172.51" class="stem" stroke-width="1.8"/>
+<circle class="dot" cx="76.8" cy="139.32" r="3.8"/>
+<circle class="mark" cx="76.8" cy="172.51" r="4.3"/>
+<text class="fg" x="76.8" y="194" font-size="10.6" text-anchor="middle" font-weight="540">0.004</text>
+<text class="muted" x="76.8" y="222" font-size="10.6" text-anchor="middle" font-weight="465">1.575</text>
+<path d="M113.5 139.32 L113.5 172.4" class="stem" stroke-width="1.8"/>
+<circle class="dot" cx="113.5" cy="139.32" r="3.8"/>
+<circle class="mark" cx="113.5" cy="172.4" r="4.3"/>
+<text class="fg" x="113.5" y="194" font-size="10.6" text-anchor="middle" font-weight="540">0.005</text>
+<text class="muted" x="113.5" y="222" font-size="10.6" text-anchor="middle" font-weight="465">2.040</text>
+<path d="M150.3 139.32 L150.3 166.98" class="stem" stroke-width="1.8"/>
+<circle class="dot" cx="150.3" cy="139.32" r="3.8"/>
+<circle class="mark" cx="150.3" cy="166.98" r="4.3"/>
+<text class="fg" x="150.3" y="194" font-size="10.6" text-anchor="middle" font-weight="540">0.047</text>
+<text class="muted" x="150.3" y="222" font-size="10.6" text-anchor="middle" font-weight="465">2.593</text>
+<path d="M187 139.32 L187 72.54" class="stem" stroke-width="1.8"/>
+<circle class="dot" cx="187" cy="139.32" r="3.8"/>
+<circle class="hot" cx="187" cy="72.54" r="4.3"/>
+<text class="fg" x="187" y="63.54" font-size="10.6" text-anchor="middle" font-weight="540">0.791</text>
+<text class="hott" x="187" y="222" font-size="10.6" text-anchor="middle" font-weight="530">3.302</text>
+<path d="M223.8 139.32 L223.8 72.32" class="stem" stroke-width="1.8"/>
+<circle class="dot" cx="223.8" cy="139.32" r="3.8"/>
+<circle class="hot" cx="223.8" cy="72.32" r="4.3"/>
+<text class="fg" x="223.8" y="63.32" font-size="10.6" text-anchor="middle" font-weight="540">0.793</text>
+<text class="hott" x="223.8" y="222" font-size="10.6" text-anchor="middle" font-weight="530">3.333</text>
+<path d="M260.5 139.32 L260.5 72.54" class="stem" stroke-width="1.8"/>
+<circle class="dot" cx="260.5" cy="139.32" r="3.8"/>
+<circle class="hot" cx="260.5" cy="72.54" r="4.3"/>
+<text class="fg" x="260.5" y="63.54" font-size="10.6" text-anchor="middle" font-weight="540">0.791</text>
+<text class="hott" x="260.5" y="222" font-size="10.6" text-anchor="middle" font-weight="530">3.440</text>
+<path d="M297.3 139.32 L297.3 65.1" class="stem" stroke-width="1.8"/>
+<circle class="dot" cx="297.3" cy="139.32" r="3.8"/>
+<circle class="hot" cx="297.3" cy="65.1" r="4.3"/>
+<text class="fg" x="297.3" y="56.1" font-size="10.6" text-anchor="middle" font-weight="540">0.850</text>
+<text class="hott" x="297.3" y="222" font-size="10.6" text-anchor="middle" font-weight="530">3.562</text>
+<path d="M334 139.32 L334 65.1" class="stem" stroke-width="1.8"/>
+<circle class="dot" cx="334" cy="139.32" r="3.8"/>
+<circle class="hot" cx="334" cy="65.1" r="4.3"/>
+<text class="fg" x="334" y="56.1" font-size="10.6" text-anchor="middle" font-weight="540">0.850</text>
+<text class="hott" x="334" y="222" font-size="10.6" text-anchor="middle" font-weight="530">3.563</text>
+<text class="muted" x="187" y="246" font-size="11.6" text-anchor="middle" font-weight="510">各条记录的 HSE 带隙 (eV)</text>
+</svg>

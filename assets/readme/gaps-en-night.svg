@@ -1,14 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="832" height="257" viewBox="0 0 832 257" role="img" aria-labelledby="title caption" lang="en">
+<svg xmlns="http://www.w3.org/2000/svg" width="832" height="284" viewBox="0 0 832 284" role="img" aria-labelledby="title caption" lang="en">
 <title id="title">Nine predictions for BiFeO₃</title><desc id="caption">HSE → Qwen + LoRA. 1.563 eV → 0.004  ·  1.575 eV → 0.004  ·  2.040 eV → 0.005  ·  2.593 eV → 0.047  ·  3.302 eV → 0.791  ·  3.333 eV → 0.793  ·  3.440 eV → 0.791  ·  3.562 eV → 0.850  ·  3.563 eV → 0.850</desc>
 <style>
 text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,"PingFang SC","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
-.fg{fill:#1f2935}.muted{fill:#586572}.ref{fill:#35629f}.dim{fill:#8292a5}.rule{stroke:#dbe2e8}.axis{stroke:#9aa8b6}.zero{stroke:#8595a3}.stem{stroke:#9db7d7}.mark{fill:#3f6ca8}.hot{fill:#e8501c}.hott{fill:#c2410c}.dot{fill:#fff;stroke:#718399;stroke-width:1.75}.level{stroke:#a8b7c8}
-@media(prefers-color-scheme:dark){.fg{fill:#edf3f9}.muted{fill:#abb9c8}.ref{fill:#86ace0}.dim{fill:#829bb9}.rule{stroke:#293644}.axis{stroke:#728194}.zero{stroke:#76879b}.stem{stroke:#557fae}.mark{fill:#86ace0}.hot{fill:#ff6e36}.hott{fill:#ff8a52}.dot{fill:#0d1117;stroke:#b8c5d5}.level{stroke:#7387a0}}
+.fg{fill:#edf3f9}.muted{fill:#abb9c8}.ref{fill:#86ace0}.dim{fill:#829bb9}.rule{stroke:#293644}.rule2{stroke:#1f2a36}.axis{stroke:#728194}.zero{stroke:#76879b}.stem{stroke:#557fae}.stemhot{stroke:#a35235}.mark{fill:#86ace0}.hot{fill:#ff6e36}.hott{fill:#ff8a52}.dot{fill:#0d1117;stroke:#b8c5d5;stroke-width:1.75}.dothot{fill:#0d1117;stroke:#ff6e36;stroke-width:1.9}.level{stroke:#7387a0}.hirow{fill:#1e1614}
 </style>
 <circle class="dot" cx="8" cy="13" r="5.1"/>
 <text class="muted" x="22" y="18" font-size="14.5" text-anchor="start" font-weight="520">Formula · 0.265</text>
 <circle class="mark" cx="185" cy="13" r="5.1"/>
-<text class="fg" x="199" y="18" font-size="14.5" text-anchor="start" font-weight="560">Formula + GGA</text>
+<text class="fg" x="199" y="18" font-size="14.5" text-anchor="start" font-weight="560">Formula + GGA (&lt; 3 eV)</text>
+<circle class="hot" cx="406" cy="13" r="5.1"/>
+<text class="hott" x="420" y="18" font-size="14.5" text-anchor="start" font-weight="560">≥ 3 eV</text>
 <text class="muted" x="830" y="18" font-size="14.5" text-anchor="end" font-weight="500">Yes score</text>
 <text class="muted" x="45" y="193" font-size="13.6" text-anchor="end" font-weight="450">0.0</text>
 <path class="rule" fill="none" stroke-width="1" d="M57 189 L830 189"/>
@@ -17,50 +18,51 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,"Pi
 <text class="muted" x="45" y="55" font-size="13.6" text-anchor="end" font-weight="450">1.0</text>
 <path class="rule" fill="none" stroke-width="1" d="M57 51 L830 51"/>
 <path class="level" fill="none" stroke-width="1" d="M83 152.41 L789 152.41"/>
+<path class="rule2" fill="none" stroke-width="1" d="M57 224 L830 224"/>
 <path d="M83 152.41 L83 188.46" class="stem" stroke-width="2.4"/>
 <circle class="dot" cx="83" cy="152.41" r="5.1"/>
 <circle class="mark" cx="83" cy="188.46" r="5.6"/>
-<text class="fg" x="83" y="172.44" font-size="14.2" text-anchor="middle" font-weight="535">0.004</text>
-<text class="muted" x="83" y="215" font-size="13.8" text-anchor="middle" font-weight="465">1.563</text>
+<text class="fg" x="83" y="212" font-size="14.2" text-anchor="middle" font-weight="540">0.004</text>
+<text class="muted" x="83" y="246" font-size="13.8" text-anchor="middle" font-weight="465">1.563</text>
 <path d="M171.3 152.41 L171.3 188.47" class="stem" stroke-width="2.4"/>
 <circle class="dot" cx="171.3" cy="152.41" r="5.1"/>
 <circle class="mark" cx="171.3" cy="188.47" r="5.6"/>
-<text class="fg" x="171.3" y="172.44" font-size="14.2" text-anchor="middle" font-weight="535">0.004</text>
-<text class="muted" x="171.3" y="215" font-size="13.8" text-anchor="middle" font-weight="465">1.575</text>
+<text class="fg" x="171.3" y="212" font-size="14.2" text-anchor="middle" font-weight="540">0.004</text>
+<text class="muted" x="171.3" y="246" font-size="13.8" text-anchor="middle" font-weight="465">1.575</text>
 <path d="M259.5 152.41 L259.5 188.35" class="stem" stroke-width="2.4"/>
 <circle class="dot" cx="259.5" cy="152.41" r="5.1"/>
 <circle class="mark" cx="259.5" cy="188.35" r="5.6"/>
-<text class="fg" x="259.5" y="172.44" font-size="14.2" text-anchor="middle" font-weight="535">0.005</text>
-<text class="muted" x="259.5" y="215" font-size="13.8" text-anchor="middle" font-weight="465">2.040</text>
+<text class="fg" x="259.5" y="212" font-size="14.2" text-anchor="middle" font-weight="540">0.005</text>
+<text class="muted" x="259.5" y="246" font-size="13.8" text-anchor="middle" font-weight="465">2.040</text>
 <path d="M347.8 152.41 L347.8 182.46" class="stem" stroke-width="2.4"/>
 <circle class="dot" cx="347.8" cy="152.41" r="5.1"/>
 <circle class="mark" cx="347.8" cy="182.46" r="5.6"/>
-<text class="fg" x="347.8" y="172.44" font-size="14.2" text-anchor="middle" font-weight="535">0.047</text>
-<text class="muted" x="347.8" y="215" font-size="13.8" text-anchor="middle" font-weight="465">2.593</text>
+<text class="fg" x="347.8" y="212" font-size="14.2" text-anchor="middle" font-weight="540">0.047</text>
+<text class="muted" x="347.8" y="246" font-size="13.8" text-anchor="middle" font-weight="465">2.593</text>
 <path d="M436 152.41 L436 79.84" class="stem" stroke-width="2.4"/>
 <circle class="dot" cx="436" cy="152.41" r="5.1"/>
 <circle class="hot" cx="436" cy="79.84" r="5.6"/>
-<text class="fg" x="436" y="66.84" font-size="14.2" text-anchor="middle" font-weight="535">0.791</text>
-<text class="hott" x="436" y="215" font-size="13.8" text-anchor="middle" font-weight="465">3.302</text>
+<text class="fg" x="436" y="66.84" font-size="14.2" text-anchor="middle" font-weight="540">0.791</text>
+<text class="hott" x="436" y="246" font-size="13.8" text-anchor="middle" font-weight="530">3.302</text>
 <path d="M524.3 152.41 L524.3 79.6" class="stem" stroke-width="2.4"/>
 <circle class="dot" cx="524.3" cy="152.41" r="5.1"/>
 <circle class="hot" cx="524.3" cy="79.6" r="5.6"/>
-<text class="fg" x="524.3" y="66.6" font-size="14.2" text-anchor="middle" font-weight="535">0.793</text>
-<text class="hott" x="524.3" y="215" font-size="13.8" text-anchor="middle" font-weight="465">3.333</text>
+<text class="fg" x="524.3" y="66.6" font-size="14.2" text-anchor="middle" font-weight="540">0.793</text>
+<text class="hott" x="524.3" y="246" font-size="13.8" text-anchor="middle" font-weight="530">3.333</text>
 <path d="M612.5 152.41 L612.5 79.84" class="stem" stroke-width="2.4"/>
 <circle class="dot" cx="612.5" cy="152.41" r="5.1"/>
 <circle class="hot" cx="612.5" cy="79.84" r="5.6"/>
-<text class="fg" x="612.5" y="66.84" font-size="14.2" text-anchor="middle" font-weight="535">0.791</text>
-<text class="hott" x="612.5" y="215" font-size="13.8" text-anchor="middle" font-weight="465">3.440</text>
+<text class="fg" x="612.5" y="66.84" font-size="14.2" text-anchor="middle" font-weight="540">0.791</text>
+<text class="hott" x="612.5" y="246" font-size="13.8" text-anchor="middle" font-weight="530">3.440</text>
 <path d="M700.8 152.41 L700.8 71.76" class="stem" stroke-width="2.4"/>
 <circle class="dot" cx="700.8" cy="152.41" r="5.1"/>
 <circle class="hot" cx="700.8" cy="71.76" r="5.6"/>
-<text class="fg" x="700.8" y="58.760000000000005" font-size="14.2" text-anchor="middle" font-weight="535">0.850</text>
-<text class="hott" x="700.8" y="215" font-size="13.8" text-anchor="middle" font-weight="465">3.562</text>
+<text class="fg" x="700.8" y="58.76" font-size="14.2" text-anchor="middle" font-weight="540">0.850</text>
+<text class="hott" x="700.8" y="246" font-size="13.8" text-anchor="middle" font-weight="530">3.562</text>
 <path d="M789 152.41 L789 71.76" class="stem" stroke-width="2.4"/>
 <circle class="dot" cx="789" cy="152.41" r="5.1"/>
 <circle class="hot" cx="789" cy="71.76" r="5.6"/>
-<text class="fg" x="789" y="58.760000000000005" font-size="14.2" text-anchor="middle" font-weight="535">0.850</text>
-<text class="hott" x="789" y="215" font-size="13.8" text-anchor="middle" font-weight="465">3.563</text>
-<text class="muted" x="436" y="242" font-size="14.5" text-anchor="middle" font-weight="510">HSE gap per entry (eV)</text>
+<text class="fg" x="789" y="58.76" font-size="14.2" text-anchor="middle" font-weight="540">0.850</text>
+<text class="hott" x="789" y="246" font-size="13.8" text-anchor="middle" font-weight="530">3.563</text>
+<text class="muted" x="436" y="272" font-size="14.5" text-anchor="middle" font-weight="510">HSE gap per entry (eV)</text>
 </svg>

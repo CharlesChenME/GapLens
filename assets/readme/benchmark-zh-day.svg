@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="832" height="276" viewBox="0 0 832 276" role="img" aria-labelledby="title caption" lang="zh-CN">
+<title id="title">970 个独立化学体系上的 ROC AUC 对比</title><desc id="caption">Held-out ROC AUC on 1,562 entries (970 chemical systems). Extra Trees: 0.888 → 0.989 · Logistic regression: 0.856 → 0.985 · Qwen + LoRA: 0.832 → 0.985 · Frozen Qwen + probe: 0.813 → 0.976 · GGA alone: — → 0.968 · Original Qwen: 0.411 → 0.457</desc>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,"PingFang SC","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+.fg{fill:#1f2935}.muted{fill:#586572}.ref{fill:#35629f}.dim{fill:#8292a5}.rule{stroke:#dbe2e8}.rule2{stroke:#e7ecf1}.axis{stroke:#9aa8b6}.zero{stroke:#8595a3}.stem{stroke:#9db7d7}.stemhot{stroke:#f2a68a}.mark{fill:#3f6ca8}.hot{fill:#e8501c}.hott{fill:#c2410c}.dot{fill:#fff;stroke:#718399;stroke-width:1.75}.dothot{fill:#fff;stroke:#e8501c;stroke-width:1.9}.level{stroke:#a8b7c8}.hirow{fill:#fef6f3}
+</style>
+<text class="fg" x="2" y="17" font-size="15" text-anchor="start" font-weight="570">ROC AUC · 970 个留出化学体系</text>
+<circle class="dot" cx="536" cy="12.5" r="4.8"/>
+<text class="muted" x="549" y="17" font-size="14.2" text-anchor="start" font-weight="520">仅化学式</text>
+<circle class="mark" cx="658" cy="12.5" r="4.8"/>
+<text class="fg" x="671" y="17" font-size="14.2" text-anchor="start" font-weight="560">化学式 + GGA</text>
+<path class="rule" fill="none" stroke-width="1" d="M2 32 L830 32"/>
+<path class="axis" fill="none" stroke-width="1" stroke-dasharray="4 4" d="M350.17 33 L350.17 245"/>
+<text class="muted" x="350.17" y="266" font-size="13" text-anchor="middle" font-weight="460">0.50 随机</text>
+<path class="rule2" fill="none" stroke-width="1" d="M563.08 33 L563.08 245"/>
+<text class="muted" x="563.08" y="266" font-size="13" text-anchor="middle" font-weight="460">0.75</text>
+<path class="rule2" fill="none" stroke-width="1" d="M776 33 L776 245"/>
+<text class="muted" x="776" y="266" font-size="13" text-anchor="middle" font-weight="460">1.00</text>
+<text class="fg" x="2" y="63" font-size="14.2" text-anchor="start" font-weight="480">极端随机树</text>
+<path d="M680.81 58 L766.75 58" class="stem" stroke-width="2.6"/>
+<circle class="dot" cx="680.81" cy="58" r="4.8"/>
+<text class="muted" x="670.81" y="62.6" font-size="13.4" text-anchor="end" font-weight="450">0.888</text>
+<circle class="mark" cx="766.75" cy="58" r="5.3"/>
+<text class="fg" x="776.75" y="62.6" font-size="13.8" text-anchor="start" font-weight="560">0.989</text>
+<path class="rule2" fill="none" stroke-width="1" d="M2 74.5 L830 74.5"/>
+<text class="fg" x="2" y="96" font-size="14.2" text-anchor="start" font-weight="480">逻辑回归</text>
+<path d="M653.29 91 L763.58 91" class="stem" stroke-width="2.6"/>
+<circle class="dot" cx="653.29" cy="91" r="4.8"/>
+<text class="muted" x="643.29" y="95.6" font-size="13.4" text-anchor="end" font-weight="450">0.856</text>
+<circle class="mark" cx="763.58" cy="91" r="5.3"/>
+<text class="fg" x="773.58" y="95.6" font-size="13.8" text-anchor="start" font-weight="560">0.985</text>
+<rect class="hirow" x="0" y="109.5" width="832" height="29" rx="4"/>
+<path class="rule2" fill="none" stroke-width="1" d="M2 107.5 L830 107.5"/>
+<text class="hott" x="6" y="129" font-size="14.2" text-anchor="start" font-weight="620">Qwen + LoRA</text>
+<path d="M632.55 124 L763.42 124" class="stemhot" stroke-width="2.6"/>
+<circle class="dothot" cx="632.55" cy="124" r="4.8"/>
+<text class="hott" x="622.55" y="128.6" font-size="13.4" text-anchor="end" font-weight="540">0.832</text>
+<circle class="hot" cx="763.42" cy="124" r="5.3"/>
+<text class="hott" x="773.42" y="128.6" font-size="13.8" text-anchor="start" font-weight="640">0.985</text>
+<path class="rule2" fill="none" stroke-width="1" d="M2 140.5 L830 140.5"/>
+<text class="fg" x="2" y="162" font-size="14.2" text-anchor="start" font-weight="480">冻结 Qwen + 探针</text>
+<path d="M617.01 157 L755.82 157" class="stem" stroke-width="2.6"/>
+<circle class="dot" cx="617.01" cy="157" r="4.8"/>
+<text class="muted" x="607.01" y="161.6" font-size="13.4" text-anchor="end" font-weight="450">0.813</text>
+<circle class="mark" cx="755.82" cy="157" r="5.3"/>
+<text class="fg" x="765.82" y="161.6" font-size="13.8" text-anchor="start" font-weight="560">0.976</text>
+<path class="rule2" fill="none" stroke-width="1" d="M2 173.5 L830 173.5"/>
+<text class="fg" x="2" y="195" font-size="14.2" text-anchor="start" font-weight="480">仅 GGA</text>
+<circle class="mark" cx="748.94" cy="190" r="5.3"/>
+<text class="fg" x="758.94" y="194.6" font-size="13.8" text-anchor="start" font-weight="560">0.968</text>
+<path class="rule2" fill="none" stroke-width="1" d="M2 206.5 L830 206.5"/>
+<text class="fg" x="2" y="228" font-size="14.2" text-anchor="start" font-weight="480">原始 Qwen</text>
+<path d="M274.32 223 L313.21 223" class="stem" stroke-width="2.6"/>
+<circle class="dot" cx="274.32" cy="223" r="4.8"/>
+<text class="muted" x="264.32" y="227.6" font-size="13.4" text-anchor="end" font-weight="450">0.411</text>
+<circle class="mark" cx="313.21" cy="223" r="5.3"/>
+<text class="fg" x="323.21" y="227.6" font-size="13.8" text-anchor="start" font-weight="560">0.457</text>
+<path class="rule" fill="none" stroke-width="1" d="M2 245 L830 245"/>
+</svg>

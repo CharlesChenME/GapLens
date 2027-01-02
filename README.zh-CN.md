@@ -1,6 +1,6 @@
-<p><a href="https://charleschenme.github.io/GapLens/"><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/zh-night-small.webp?v=a8b7d4c3a8"><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/zh-day-small.webp?v=eda555cd74"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/zh-night.webp?v=05bd11aa5d"><img width="100%" src="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/zh-day.webp?v=a8e6d50247" alt="GapLens · 宽带隙材料筛选。九对八面体的间距对应九条 BiFeO₃ 记录的 HSE 带隙，橙色的五对达到 3 eV。打开交互演示。"></picture></a></p>
+<p><a href="https://byhaochen.github.io/GapLens/"><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/zh-night-small.webp?v=c5e35f24a6"><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/zh-day-small.webp?v=88242ae341"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/zh-night.webp?v=234204570b"><img width="100%" src="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/zh-day.webp?v=6c7ab5b883" alt="GapLens · 宽带隙材料筛选。九对八面体的间距对应九条 BiFeO₃ 记录的 HSE 带隙，橙色的五对达到 3 eV。打开交互演示。"></picture></a></p>
 
-**[打开演示](https://charleschenme.github.io/GapLens/)** · [English](README.md) · [模型说明](MODEL_CARD.md) · [逐条预测](reports/predictions.csv)
+**[打开演示](https://byhaochen.github.io/GapLens/)** · [English](README.md) · [模型说明](MODEL_CARD.md) · [逐条预测](reports/predictions.csv)
 
 GapLens 用来筛选值得优先做杂化泛函计算的无机晶体。我用 LoRA 微调了 **Qwen2.5-0.5B-Instruct**，想弄清楚一个问题。已知化学式时，多做一次成本较低的 GGA 计算，能让筛选结果改善多少？
 
@@ -8,15 +8,15 @@ GapLens 用来筛选值得优先做杂化泛函计算的无机晶体。我用 Lo
 
 ## 一个化学式，九个带隙
 
-[BiFeO₃ 的九条记录](https://charleschenme.github.io/GapLens/#cases)里，HSE 带隙从 **1.56 到 3.56 eV** 不等。顶部的带隙示意图用每对八面体的竖直间距表示带隙。橙色标出带隙不低于 3 eV 的五条记录。只输入化学式时，模型给九条记录打出了相同的分数 **0.265**。补上 GGA 带隙后，阈值两侧的样本才分开。
+[BiFeO₃ 的九条记录](https://byhaochen.github.io/GapLens/#cases)里，HSE 带隙从 **1.56 到 3.56 eV** 不等。顶部的带隙示意图用每对八面体的竖直间距表示带隙。橙色标出带隙不低于 3 eV 的五条记录。只输入化学式时，模型给九条记录打出了相同的分数 **0.265**。补上 GGA 带隙后，阈值两侧的样本才分开。
 
-<p><picture><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/gaps-zh-small.svg?v=448b23ced0"><img width="100%" src="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/gaps-zh.svg?v=f569635244" alt="九条 BiFeO₃ 记录的化学式得分均为 0.265。加入 GGA 后，低于 3 eV 的四条得分为 0.004 至 0.047，其余五条得分为 0.791 至 0.850。"></picture></p>
+<p><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/gaps-zh-night-small.svg?v=27729f4f68"><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/gaps-zh-day-small.svg?v=ee941e2e5b"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/gaps-zh-night.svg?v=d3dd798744"><img width="100%" src="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/gaps-zh-day.svg?v=7145da62c2" alt="九条 BiFeO₃ 记录的化学式得分均为 0.265。加入 GGA 后，低于 3 eV 的四条得分为 0.004 至 0.047，其余五条得分为 0.791 至 0.850。"></picture></p>
 
 图中每列代表一条记录，橙色表示带隙达到 3 eV。模型在 `Yes` 和 `No` 两个候选词元之间作选择，分数表示它对 `Yes` 的相对偏好。这个分数没有能量单位，也未经过概率校准。
 
 ## HSE 计算名额有限时怎么选？
 
-在[筛选图](https://charleschenme.github.io/GapLens/)里拖动 **HSE budget** 滑块。这里假定测试集中 1,562 条记录的 GGA 带隙都已知。
+在[筛选图](https://byhaochen.github.io/GapLens/)里拖动 **HSE budget** 滑块。这里假定测试集中 1,562 条记录的 GGA 带隙都已知。
 
 | HSE 预算 | 选中 | 命中 | 漏掉 |
 |:--|--:|--:|--:|
@@ -25,16 +25,16 @@ GapLens 用来筛选值得优先做杂化泛函计算的无机晶体。我用 Lo
 
 预算为 25% 时，选出的 391 条全部达标，同时漏掉了 310 条。再增加 234 个名额，可以多找回 217 条。这是对已有数据的回测，未测量实际节省的计算时间或费用。
 
+[![筛选图显示 HSE 预算内的候选，以及模型漏掉的达标材料。](docs/assets/explorer.png)](https://byhaochen.github.io/GapLens/)
+
 <details>
-<summary>查看筛选图，以及 GGA 也有预算限制时的结果</summary>
+<summary>如果只能给一半样本做 GGA 呢？</summary>
 
-[![筛选图显示 HSE 预算内的候选，以及模型漏掉的达标材料。](docs/assets/explorer.png)](https://charleschenme.github.io/GapLens/)
-
-**如果只能给一半样本做 GGA 呢？** 在[探索性回放](https://charleschenme.github.io/GapLens/#policy)中，先用化学式打分，再优先给离 0.5 分界线最近的 781 条记录补上 GGA 带隙。平衡准确率为 **90.4%**，随机分配相同名额的理论期望为 **83.9%**。补充这些信息纠正了 276 个错误，也引入了 27 个新错误。[逐档结果](reports/policy.json)
+在[探索性回放](https://byhaochen.github.io/GapLens/#policy)中，先用化学式打分，再优先给离 0.5 分界线最近的 781 条记录补上 GGA 带隙。平衡准确率为 **90.4%**，随机分配相同名额的理论期望为 **83.9%**。补充这些信息纠正了 276 个错误，也引入了 27 个新错误。[逐档结果](reports/policy.json)
 
 </details>
 
-下载仓库后，双击 [docs/index.html](docs/index.html) 即可离线查看已保存的 Qwen 预测。网页的 [Try a formula](https://charleschenme.github.io/GapLens/#local) 在浏览器中实时运行逻辑回归。用 Qwen 预测新输入请启动下方的本机服务。
+下载仓库后，双击 [docs/index.html](docs/index.html) 即可离线查看已保存的 Qwen 预测。网页的 [Try a formula](https://byhaochen.github.io/GapLens/#local) 在浏览器中实时运行逻辑回归。用 Qwen 预测新输入请启动下方的本机服务。
 
 ## 在本机运行 Qwen
 
@@ -71,6 +71,8 @@ gaplens serve
 
 SNUMAT 的 10,457 条记录按元素集合划分，同一化学体系的所有结构都留在同一集合。测试集覆盖 **970 个独立留出的化学体系**。同一个适配器处理两种输入。各方法均在相同的 1,562 条记录上评测，每格依次列出 **ROC AUC / 平衡准确率**。
 
+<p><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/benchmark-zh-night-small.svg?v=8832a112c8"><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/benchmark-zh-day-small.svg?v=c0601a2521"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/benchmark-zh-night.svg?v=8496c0e40e"><img width="100%" src="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/benchmark-zh-day.svg?v=8c0eb58697" alt="970 个独立留出化学体系上的 ROC AUC 对比：仅化学式与化学式加 GGA 在极端随机树、逻辑回归、Qwen + LoRA、冻结 Qwen 加线性探针、仅 GGA 与原始 Qwen 之间的表现。"></picture></p>
+
 | 方法 | 仅化学式 | 化学式 + GGA |
 |:--|--:|--:|
 | 训练集正例比例 | 0.500 / 50.0% | 0.500 / 50.0% |
@@ -83,7 +85,7 @@ SNUMAT 的 10,457 条记录按元素集合划分，同一化学体系的所有�
 
 加入 GGA 后，LoRA 模型的 AUC 从 0.8316 升至 0.9852，提升约 **0.154**。两种输入条件下，极端随机树的指标都最高。如果实际筛选只用到这两类输入，我会优先尝试树模型。微调实验则量化了小型语言模型从相同信息中能学到多少。
 
-[评测方法](PROTOCOL.md) · [训练曲线和失败案例](MODEL_CARD.md) · [评测指标](reports/metrics.json) · [配对不确定性区间](reports/intervals.json) · [自动测试](https://github.com/CharlesChenME/GapLens/actions/workflows/test.yml)
+[评测方法](PROTOCOL.md) · [训练曲线和失败案例](MODEL_CARD.md) · [评测指标](reports/metrics.json) · [配对不确定性区间](reports/intervals.json) · [自动测试](https://github.com/byhaochen/GapLens/actions/workflows/test.yml)
 
 ## 复现实验
 

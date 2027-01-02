@@ -1,6 +1,6 @@
-<p><a href="https://charleschenme.github.io/GapLens/"><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/en-night-small.webp?v=76ec8f5294"><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/en-day-small.webp?v=8e980a8a63"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/en-night.webp?v=68d4716f19"><img width="100%" src="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/en-day.webp?v=986b5702a5" alt="GapLens. Which crystals merit hybrid DFT? The spacing between paired octahedra represents nine BiFeO₃ band gaps. Orange marks the five at or above 3 eV. Open the interactive demo."></picture></a></p>
+<p><a href="https://byhaochen.github.io/GapLens/"><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/en-night-small.webp?v=1a525b2594"><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/en-day-small.webp?v=bfa324f778"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/en-night.webp?v=9b6fba9863"><img width="100%" src="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/en-day.webp?v=2cef56f3b9" alt="GapLens. Which crystals merit hybrid DFT? The spacing between paired octahedra represents nine BiFeO₃ band gaps. Orange marks the five at or above 3 eV. Open the interactive demo."></picture></a></p>
 
-**[Try the demo](https://charleschenme.github.io/GapLens/)** · [中文](README.zh-CN.md) · [Model card](MODEL_CARD.md) · [Predictions](reports/predictions.csv)
+**[Try the demo](https://byhaochen.github.io/GapLens/)** · [中文](README.zh-CN.md) · [Model card](MODEL_CARD.md) · [Predictions](reports/predictions.csv)
 
 GapLens ranks inorganic crystals for hybrid DFT calculations. I fine-tuned **Qwen2.5-0.5B-Instruct** with LoRA to test how much one lower-cost GGA calculation improves screening over the formula alone.
 
@@ -8,15 +8,15 @@ Using both inputs, the model shortlisted **40%** of the test set and recovered *
 
 ## One formula, nine gaps
 
-The [nine BiFeO₃ entries](https://charleschenme.github.io/GapLens/#cases) have HSE gaps from **1.56 to 3.56 eV**. The banner plots these values as vertical gaps between pairs of octahedra. Orange marks the five entries at or above 3 eV. With the formula alone, Qwen gives all nine the same score, **0.265**. Adding GGA separates the two groups.
+The [nine BiFeO₃ entries](https://byhaochen.github.io/GapLens/#cases) have HSE gaps from **1.56 to 3.56 eV**. The banner plots these values as vertical gaps between pairs of octahedra. Orange marks the five entries at or above 3 eV. With the formula alone, Qwen gives all nine the same score, **0.265**. Adding GGA separates the two groups.
 
-<p><picture><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/gaps-en-small.svg?v=b123b74a21"><img width="100%" src="https://raw.githubusercontent.com/CharlesChenME/GapLens/main/assets/readme/gaps-en.svg?v=64f10ed690" alt="All nine BiFeO₃ entries start at 0.265. Adding GGA gives scores of 0.004 to 0.047 for the four below 3 eV and 0.791 to 0.850 for the other five."></picture></p>
+<p><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/gaps-en-night-small.svg?v=07be420eb4"><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/gaps-en-day-small.svg?v=01c6ad190b"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/gaps-en-night.svg?v=d49a6d258b"><img width="100%" src="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/gaps-en-day.svg?v=bfd04d54a6" alt="All nine BiFeO₃ entries start at 0.265. Adding GGA gives scores of 0.004 to 0.047 for the four below 3 eV and 0.791 to 0.850 for the other five."></picture></p>
 
 Each column represents one entry. Orange marks those at or above 3 eV. Qwen scores the tokens `Yes` and `No`. The score measures its relative preference for `Yes`. It has no energy units and has not been calibrated as a probability.
 
 ## How many HSE calculations can you afford?
 
-Move the **HSE budget** slider in the [screening map](https://charleschenme.github.io/GapLens/). This comparison assumes GGA results are available for all 1,562 test entries.
+Move the **HSE budget** slider in the [screening map](https://byhaochen.github.io/GapLens/). This comparison assumes GGA results are available for all 1,562 test entries.
 
 | HSE budget | Selected | Found | Missed |
 |:--|--:|--:|--:|
@@ -25,16 +25,16 @@ Move the **HSE budget** slider in the [screening map](https://charleschenme.gith
 
 At 25%, every selected entry clears 3 eV, yet 310 qualifying entries are left out. Raising the budget to 40% adds 234 slots and recovers 217 of them. These counts come from a retrospective benchmark. They do not measure DFT runtime or financial savings.
 
+[![The screening map shows which entries fall inside the HSE budget and which qualifying entries the model missed.](docs/assets/explorer.png)](https://byhaochen.github.io/GapLens/)
+
 <details>
-<summary>Explore the screening map and the separate GGA budget</summary>
+<summary>What if the GGA budget is limited too?</summary>
 
-[![The screening map shows which entries fall inside the HSE budget and which qualifying entries the model missed.](docs/assets/explorer.png)](https://charleschenme.github.io/GapLens/)
-
-**What if the GGA budget is limited too?** In an [exploratory replay](https://charleschenme.github.io/GapLens/#policy), start with formula scores and give the 781 entries nearest the 0.5 cutoff a GGA result. Balanced accuracy reaches **90.4%**, versus **83.9%** expected from random allocation. This corrects 276 errors and introduces 27 new ones. [Allocation results](reports/policy.json)
+In an [exploratory replay](https://byhaochen.github.io/GapLens/#policy), start with formula scores and give the 781 entries nearest the 0.5 cutoff a GGA result. Balanced accuracy reaches **90.4%**, versus **83.9%** expected from random allocation. This corrects 276 errors and introduces 27 new ones. [Allocation results](reports/policy.json)
 
 </details>
 
-The demo replays saved Qwen scores. [Try a formula](https://charleschenme.github.io/GapLens/#local) runs logistic regression directly in the browser. Open [docs/index.html](docs/index.html) from a downloaded copy for offline use.
+The demo replays saved Qwen scores. [Try a formula](https://byhaochen.github.io/GapLens/#local) runs logistic regression directly in the browser. Open [docs/index.html](docs/index.html) from a downloaded copy for offline use.
 
 ## Run Qwen locally
 
@@ -71,6 +71,8 @@ I kept all **494 million base parameters** frozen and trained **110,592 paramete
 
 I split the 10,457 retained SNUMAT entries by element set. The test set contains **970 held-out chemical systems**. The same adapter handles both input formats. Each cell reports **ROC AUC / balanced accuracy** on the same 1,562 entries.
 
+<p><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/benchmark-en-night-small.svg?v=12fa17016b"><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/benchmark-en-day-small.svg?v=17ba94903e"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/benchmark-en-night.svg?v=0c5ff8d2a0"><img width="100%" src="https://raw.githubusercontent.com/byhaochen/GapLens/main/assets/readme/benchmark-en-day.svg?v=6264367cad" alt="Held-out ROC AUC across 970 chemical systems comparing formula-only and formula plus GGA inputs across Extra Trees, logistic regression, Qwen with LoRA, frozen Qwen with a linear probe, GGA alone and original Qwen."></picture></p>
+
 | Method | Formula | Formula + GGA |
 |:--|--:|--:|
 | Training prevalence | 0.500 / 50.0% | 0.500 / 50.0% |
@@ -83,7 +85,7 @@ I split the 10,457 retained SNUMAT entries by element set. The test set contains
 
 Adding GGA raised LoRA AUC from 0.8316 to 0.9852, a gain of **0.154** after rounding. Extra Trees scored highest in both settings. For screening with just these inputs, I would start with the trees. The comparison with frozen Qwen isolates what the adapter learned beyond a linear readout.
 
-[Evaluation protocol](PROTOCOL.md) · [Training and failures](MODEL_CARD.md) · [Metrics](reports/metrics.json) · [Paired uncertainty intervals](reports/intervals.json) · [Test runs](https://github.com/CharlesChenME/GapLens/actions/workflows/test.yml)
+[Evaluation protocol](PROTOCOL.md) · [Training and failures](MODEL_CARD.md) · [Metrics](reports/metrics.json) · [Paired uncertainty intervals](reports/intervals.json) · [Test runs](https://github.com/byhaochen/GapLens/actions/workflows/test.yml)
 
 ## Reproduce
 
