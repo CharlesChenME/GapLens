@@ -25,7 +25,7 @@ Move the **HSE budget** slider in the [screening map](https://byhaochen.github.i
 
 At 25%, every selected entry clears 3 eV, yet 310 qualifying entries are left out. Raising the budget to 40% adds 234 slots and recovers 217 of them. These counts come from a retrospective benchmark. They do not measure DFT runtime or financial savings.
 
-<p><a href="https://byhaochen.github.io/GapLens/#screening"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/docs/assets/explorer-en-dark.webp?v=80333767e5"><img width="100%" src="https://raw.githubusercontent.com/byhaochen/GapLens/main/docs/assets/explorer.png?v=3ec41e596b" alt="At a 40% HSE budget, Qwen with LoRA finds 608 of 701 qualifying structures and misses 93."></picture></a></p>
+<p><a href="https://byhaochen.github.io/GapLens/#screening"><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/docs/assets/explorer-en-dark-small.webp?v=636de47062"><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/docs/assets/explorer-en-light-small.webp?v=2cb84e2464"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/docs/assets/explorer-en-dark.webp?v=80333767e5"><img width="100%" src="https://raw.githubusercontent.com/byhaochen/GapLens/main/docs/assets/explorer.png?v=3ec41e596b" alt="At a 40% HSE budget, Qwen with LoRA finds 608 of 701 qualifying structures and misses 93."></picture></a></p>
 
 <details>
 <summary>What if the GGA budget is limited too?</summary>
@@ -61,7 +61,7 @@ Two rows from `gaplens batch examples/materials.csv` can be checked against the 
 | SM-15062 | 0.66 eV | 0.004 | 1.575 eV |
 | SM-15898 | 2.26 eV | 0.793 | 3.333 eV |
 
-![The local app compares logistic regression and Qwen with LoRA for BiFeO₃ with a GGA gap of 2.26 eV.](docs/assets/local.png)
+<p><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/docs/assets/local-en-dark-small.webp?v=a9e13381d4"><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/docs/assets/local-en-light-small.webp?v=60876af2de"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/docs/assets/local-en-dark.webp?v=a4212f88e1"><img width="100%" src="https://raw.githubusercontent.com/byhaochen/GapLens/main/docs/assets/local.png?v=ebfe1952c8" alt="BiFeO₃ with a 2.26 eV GGA gap. The logistic model scores it 0.770 and Qwen with LoRA scores it 0.793."></picture></p>
 
 </details>
 

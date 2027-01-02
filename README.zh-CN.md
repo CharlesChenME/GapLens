@@ -25,7 +25,7 @@
 
 预算为 25% 时，选出的 391 条全部达标，同时漏掉了 310 条。再增加 234 个名额，可以多找回 217 条。这是对已有数据的回测，未测量实际节省的计算时间或费用。
 
-<p><a href="https://byhaochen.github.io/GapLens/?lang=zh#screening"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/docs/assets/explorer-zh-dark.webp?v=91debc1a47"><img width="100%" src="https://raw.githubusercontent.com/byhaochen/GapLens/main/docs/assets/explorer-zh-light.webp?v=8f3492c06c" alt="HSE 预算为 40% 时，微调后的 Qwen 命中 608 个达标结构，漏掉 93 个。"></picture></a></p>
+<p><a href="https://byhaochen.github.io/GapLens/?lang=zh#screening"><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/docs/assets/explorer-zh-dark-small.webp?v=2758ccb6fe"><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/docs/assets/explorer-zh-light-small.webp?v=61377dfe2d"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/docs/assets/explorer-zh-dark.webp?v=91debc1a47"><img width="100%" src="https://raw.githubusercontent.com/byhaochen/GapLens/main/docs/assets/explorer-zh-light.webp?v=8f3492c06c" alt="HSE 预算为 40% 时，微调后的 Qwen 命中 608 个达标结构，漏掉 93 个。"></picture></a></p>
 
 <details>
 <summary>如果只能给一半样本做 GGA 呢？</summary>
@@ -61,7 +61,7 @@ gaplens serve
 | SM-15062 | 0.66 eV | 0.004 | 1.575 eV |
 | SM-15898 | 2.26 eV | 0.793 | 3.333 eV |
 
-![本机页面用逻辑回归和 Qwen 加 LoRA 分别预测 GGA 带隙为 2.26 eV 的 BiFeO₃。](docs/assets/local.png)
+<p><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/docs/assets/local-zh-dark-small.webp?v=484f36eaca"><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/docs/assets/local-zh-light-small.webp?v=8ebfa0972b"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/byhaochen/GapLens/main/docs/assets/local-zh-dark.webp?v=1dceede985"><img width="100%" src="https://raw.githubusercontent.com/byhaochen/GapLens/main/docs/assets/local-zh-light.webp?v=fb05b9f921" alt="BiFeO₃ 的 GGA 带隙为 2.26 eV 时，逻辑回归得分为 0.770，使用 LoRA 的 Qwen 得分为 0.793。"></picture></p>
 
 </details>
 
